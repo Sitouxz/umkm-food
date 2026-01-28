@@ -5,14 +5,13 @@
  */
 
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { adminAPI } from '../../services/api';
 import AdminBottomNav from '../../components/AdminBottomNav';
 import {
     AreaChart,
     Area,
     XAxis,
-    YAxis,
     CartesianGrid,
     Tooltip,
     ResponsiveContainer
@@ -49,11 +48,6 @@ const Dashboard = () => {
         }).format(price);
     };
 
-    // Calculate generic trend (mock logic if not provided by backend yet)
-    const getTrend = (current, key) => {
-        // Just static mock for now as backend likely doesn't send "yesterday" data
-        return "+5.2%";
-    };
 
     if (loading) {
         return (

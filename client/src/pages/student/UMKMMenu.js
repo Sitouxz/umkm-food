@@ -12,7 +12,7 @@ import './Student.css';
 const UMKMMenu = () => {
     const { umkmId } = useParams();
     const navigate = useNavigate();
-    const { cartCount, cartTotal, umkmId: cartUmkmId, umkmName, addToCart, items } = useCart();
+    const { cartCount, cartTotal, umkmId: cartUmkmId, addToCart, items } = useCart();
 
     const [umkm, setUmkm] = useState(null);
     const [menus, setMenus] = useState([]);

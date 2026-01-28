@@ -4,12 +4,11 @@
  */
 
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { menuAPI, getImageUrl } from '../../services/api';
 import './UMKM.css';
 
 const MenuManagement = () => {
-    const navigate = useNavigate();
     const [menus, setMenus] = useState([]);
     const [loading, setLoading] = useState(true);
     const [showForm, setShowForm] = useState(false);
@@ -142,16 +141,6 @@ const MenuManagement = () => {
         }
     };
 
-    const handleDelete = async (menuId) => {
-        if (!window.confirm('Apakah Anda yakin ingin menghapus menu ini?')) return;
-
-        try {
-            await menuAPI.deleteMenu(menuId);
-            fetchMenus();
-        } catch (err) {
-            alert(err.response?.data?.message || 'Gagal menghapus menu');
-        }
-    };
 
     const handleUpdateStock = async (menuId, newStock) => {
         try {

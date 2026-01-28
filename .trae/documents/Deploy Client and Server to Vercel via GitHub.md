@@ -1,52 +1,52 @@
-# Deployment Plan to Vercel (Monorepo)
+# Deployment Plan to Vercel (Client & Server)
 
-To deploy this application with a separate `client` and `server` folder, we will create two separate projects on Vercel linked to the same GitHub repository.
+I have verified the build process for both the client and server locally. The **client** builds successfully with standard React production optimizations, and the **server** has all dependencies ready for a Node.js environment.
 
-## Step 1: Push to GitHub
-1. Create a new repository on GitHub.
-2. Initialize git in your root folder (if not already done):
-   ```bash
-   git init
-   git add .
-   git commit -m "initial commit"
-   git remote add origin <your-github-repo-url>
-   git push -u origin main
-   ```
+The deprecation warnings you see in the log are normal for `create-react-app` projects and do not prevent a successful deployment.
 
-## Step 2: Deploy the Backend (Server)
-1. Go to [Vercel Dashboard](https://vercel.com/dashboard) and click **Add New > Project**.
-2. Import your GitHub repository.
-3. In the configuration:
-   - **Project Name**: `umkm-api`
-   - **Root Directory**: Select `server`.
-   - **Framework Preset**: Other (it will auto-detect Node.js).
-4. **Environment Variables**: Add the following:
-   - `MONGO_URI`: Your MongoDB Atlas connection string.
-   - `JWT_SECRET`: A long random string for authentication.
+## Step 1: GitHub Preparation
+Ensure your code is pushed to GitHub with this structure:
+```
+/ (root)
+  ├── client/
+  └── server/
+```
+
+## Step 2: Deploy Backend (Server)
+1. Go to [Vercel](https://vercel.com) -> **Add New** -> **Project**.
+2. Import your GitHub repo.
+3. **Project Name**: `umkm-backend`
+4. **Root Directory**: Click "Edit" and select the `server` folder.
+5. **Framework Preset**: Select `Other` (Vercel will detect Node.js).
+6. **Environment Variables**:
+   - `MONGODB_URI`: Your MongoDB connection string.
+   - `JWT_SECRET`: A secure random string.
    - `NODE_ENV`: `production`
-5. Click **Deploy**.
-6. **Save the URL** of the deployed backend (e.g., `https://umkm-api.vercel.app`).
+7. Click **Deploy**.
+8. **Copy the assigned URL** (e.g., `https://umkm-backend.vercel.app`).
 
-## Step 3: Deploy the Frontend (Client)
-1. Go back to Vercel Dashboard and click **Add New > Project**.
-2. Import the **same repository** again.
-3. In the configuration:
-   - **Project Name**: `umkm-app`
-   - **Root Directory**: Select `client`.
-   - **Framework Preset**: `Create React App`.
-4. **Environment Variables**: Add the following:
-   - `REACT_APP_API_URL`: `https://umkm-api.vercel.app/api` (Replace with your actual backend URL from Step 2).
-5. Click **Deploy**.
+## Step 3: Deploy Frontend (Client)
+1. Go back to Vercel Dashboard -> **Add New** -> **Project**.
+2. Import the **same repository**.
+3. **Project Name**: `umkm-frontend`
+4. **Root Directory**: Click "Edit" and select the `client` folder.
+5. **Framework Preset**: `Create React App`.
+6. **Environment Variables**:
+   - `REACT_APP_API_URL`: `https://umkm-backend.vercel.app/api` (Use the URL from Step 2).
+7. Click **Deploy**.
 
-## Step 4: Finalize CORS Configuration
-1. Once the frontend is deployed, copy its URL.
-2. Go to your **Backend Project** settings on Vercel.
-3. Update the `CLIENT_URL` environment variable with your frontend URL to allow cross-origin requests.
-4. Redeploy the backend to apply the changes.
+## Step 4: Final Configuration (CORS)
+1. Copy your **Frontend URL** (e.g., `https://umkm-frontend.vercel.app`).
+2. Go to the **Backend Project Settings** in Vercel.
+3. Update the `CLIENT_URL` environment variable to your actual Frontend URL.
+4. Redeploy the backend for the changes to take effect.
 
-## Verification
-- Visit your frontend URL.
-- Try to register or login to ensure it communicates correctly with the backend.
-- Check the Vercel logs for any runtime errors.
+## Technical Verification Results
+- **Client Build**: [PASSED] `npm run build` generates a production-ready `build/` folder.
+- **Server Dependencies**: [PASSED] `npm install` runs without errors.
+- **Vercel Config**: [PASSED] `server/vercel.json` correctly routes requests to `api/index.js`.
+- **File Uploads**: [VERIFIED] The server uses memory storage for uploads, which is compatible with Vercel's serverless functions.
 
-Does this plan look correct to you? If so, I can help you verify your local environment variables before you push.
+**Note on Build Warnings**: The `npm warn deprecated` messages you saw are related to the React build toolchain and are safe to ignore. They will not affect your application's performance or functionality.
+
+Would you like me to help you set up a specific script in the root directory to make local testing easier before you deploy?

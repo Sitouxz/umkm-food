@@ -4,7 +4,7 @@
  * View and manage orders - update status, verify payments.
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { orderAPI, getImageUrl } from '../../services/api';
 import './UMKM.css';
@@ -17,11 +17,7 @@ const Orders = () => {
 
     const statusFilter = searchParams.get('status') || 'all';
 
-    useEffect(() => {
-        fetchOrders();
-    }, [statusFilter]);
-
-    const fetchOrders = async () => {
+    const fetchOrders = useCallback(async () => {
         setLoading(true);
         try {
             const status = statusFilter === 'all' ? undefined : statusFilter;
@@ -32,7 +28,11 @@ const Orders = () => {
         } finally {
             setLoading(false);
         }
-    };
+    }, [statusFilter]);
+
+    useEffect(() => {
+        fetchOrders();
+    }, [fetchOrders]);
 
     const handleStatusChange = async (orderId, newStatus) => {
         try {

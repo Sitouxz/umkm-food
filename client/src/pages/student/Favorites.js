@@ -5,58 +5,57 @@
 
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { menuAPI } from '../../services/api';
 import './Student.css';
+
+// Mock data until favorites API is implemented
+const mockRestaurants = [
+    {
+        _id: '1',
+        businessName: 'Warung Bu Siti',
+        rating: 4.8,
+        category: 'Indonesian',
+        priceLevel: '$$',
+        isOpen: true,
+        hasPromo: true,
+        coverImage: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB-DCAR6acofJt98fcy59yJYA5DGoXLhyUPJtnBrKl-qB4UTZrLoExdhqnsUN5M76AmOp5_6U-Jw-ed8519kORpxPduDXeVfMScDeyRcteDLVCDYgw3i2akEZxeaIMV4lsBzGkCg1PGmoTRICPgU0nPPR7BcbzTTXDv96r31rqfJqRzGen1KHudC5OpK-xOikD1DLSegjN3vYuXmabKBL7FbfYu88qwXHpQ-lLRS87lsxRU2avThYo4YFTbczwEtSSTo8olwsk2qeEM'
+    },
+    {
+        _id: '2',
+        businessName: 'Green Garden',
+        rating: 4.5,
+        category: 'Fast Food',
+        priceLevel: '$',
+        isOpen: true,
+        hasPromo: false,
+        coverImage: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBZs39ad-F1VIX_LyhSLFO_pf206WjMUzyQIResjOSD6iBr_gYpA6xj5eiFMxQ49o6Fxyosy8wZM-OvcO0CIDacs4lGz6QifgsFFbCo3hp9-dUDBq_0yDltJaYxug2T4SQfSYKLB3yZS_I8zsvqMBWjbFHmVAMUPhjzx0ycs3PTnBIUMKxCUbpbSgrAWXhVBn02QOtonchKQEFojHQ1esWKEq4OO07R4_fQNK-WshS4Rx5EB268QP_XVxaP8dDOkx5hpHoiOtHcWT2o'
+    },
+    {
+        _id: '3',
+        businessName: 'Bakso Pak Jo',
+        rating: 4.2,
+        category: 'Street Food',
+        priceLevel: '$',
+        isOpen: false,
+        hasPromo: false,
+        coverImage: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB68oBZjwWhKBOmsXFni8yl8cHmcg_qxX4TQNRpEZK2q84tIxq56VAqfHc6bfIPUqjLXn6kNzJfBf-WdUALFFFp-QB27CQb6Fh5QKb6K7MyVxfd7z-rpntvXJfDroOb4tLcbAwbEr1qr-U_YejQ6ANQIxt_Ervp2onFYb_D86X8egvdM8lRiVQpT2uMqhWJgL6eEA7F3-x-33dwAHgTCZw-cQWjKpmIF9bvYMcZBjuP6t6noAkcB9yRkeTK9K3_OBXI6D1D9Tb6tj6D'
+    },
+    {
+        _id: '4',
+        businessName: 'Bento House',
+        rating: 4.6,
+        category: 'Japanese',
+        priceLevel: '$$',
+        isOpen: true,
+        hasPromo: false,
+        coverImage: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCqTRUiS9uPzLs-B2dVqqsu-z654puuY2VeHdLykuCMYGc3IYYYbsFuAGMU7ChOkyUSQeXznExyfGW3daR46ijyl25rPmDzNY5A5T9w3sPtzmAsgUPeNs2G_rq-Pg3vVBRxVEfNayViI9wtkiPvRNd0Bn1_8pQw5f2Csp8mqsrdld205-Nqx4a7jqQ7Yput8Q2upnsYxcM1m8qBqCvBGSI0OoV65GWtP2osHuaqICLoatfMvI3jPkuj3X4fSNy3bD8179l_2Y0Nq2lE'
+    }
+];
 
 const Favorites = () => {
     const navigate = useNavigate();
     const [activeTab, setActiveTab] = useState('restaurants');
     const [favorites, setFavorites] = useState([]);
     const [loading, setLoading] = useState(true);
-
-    // Mock data until favorites API is implemented
-    const mockRestaurants = [
-        {
-            _id: '1',
-            businessName: 'Warung Bu Siti',
-            rating: 4.8,
-            category: 'Indonesian',
-            priceLevel: '$$',
-            isOpen: true,
-            hasPromo: true,
-            coverImage: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB-DCAR6acofJt98fcy59yJYA5DGoXLhyUPJtnBrKl-qB4UTZrLoExdhqnsUN5M76AmOp5_6U-Jw-ed8519kORpxPduDXeVfMScDeyRcteDLVCDYgw3i2akEZxeaIMV4lsBzGkCg1PGmoTRICPgU0nPPR7BcbzTTXDv96r31rqfJqRzGen1KHudC5OpK-xOikD1DLSegjN3vYuXmabKBL7FbfYu88qwXHpQ-lLRS87lsxRU2avThYo4YFTbczwEtSSTo8olwsk2qeEM'
-        },
-        {
-            _id: '2',
-            businessName: 'Green Garden',
-            rating: 4.5,
-            category: 'Fast Food',
-            priceLevel: '$',
-            isOpen: true,
-            hasPromo: false,
-            coverImage: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBZs39ad-F1VIX_LyhSLFO_pf206WjMUzyQIResjOSD6iBr_gYpA6xj5eiFMxQ49o6Fxyosy8wZM-OvcO0CIDacs4lGz6QifgsFFbCo3hp9-dUDBq_0yDltJaYxug2T4SQfSYKLB3yZS_I8zsvqMBWjbFHmVAMUPhjzx0ycs3PTnBIUMKxCUbpbSgrAWXhVBn02QOtonchKQEFojHQ1esWKEq4OO07R4_fQNK-WshS4Rx5EB268QP_XVxaP8dDOkx5hpHoiOtHcWT2o'
-        },
-        {
-            _id: '3',
-            businessName: 'Bakso Pak Jo',
-            rating: 4.2,
-            category: 'Street Food',
-            priceLevel: '$',
-            isOpen: false,
-            hasPromo: false,
-            coverImage: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB68oBZjwWhKBOmsXFni8yl8cHmcg_qxX4TQNRpEZK2q84tIxq56VAqfHc6bfIPUqjLXn6kNzJfBf-WdUALFFFp-QB27CQb6Fh5QKb6K7MyVxfd7z-rpntvXJfDroOb4tLcbAwbEr1qr-U_YejQ6ANQIxt_Ervp2onFYb_D86X8egvdM8lRiVQpT2uMqhWJgL6eEA7F3-x-33dwAHgTCZw-cQWjKpmIF9bvYMcZBjuP6t6noAkcB9yRkeTK9K3_OBXI6D1D9Tb6tj6D'
-        },
-        {
-            _id: '4',
-            businessName: 'Bento House',
-            rating: 4.6,
-            category: 'Japanese',
-            priceLevel: '$$',
-            isOpen: true,
-            hasPromo: false,
-            coverImage: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCqTRUiS9uPzLs-B2dVqqsu-z654puuY2VeHdLykuCMYGc3IYYYbsFuAGMU7ChOkyUSQeXznExyfGW3daR46ijyl25rPmDzNY5A5T9w3sPtzmAsgUPeNs2G_rq-Pg3vVBRxVEfNayViI9wtkiPvRNd0Bn1_8pQw5f2Csp8mqsrdld205-Nqx4a7jqQ7Yput8Q2upnsYxcM1m8qBqCvBGSI0OoV65GWtP2osHuaqICLoatfMvI3jPkuj3X4fSNy3bD8179l_2Y0Nq2lE'
-        }
-    ];
 
     useEffect(() => {
         // Simulate loading

@@ -5,7 +5,7 @@
  * Allows payment proof upload for pending_payment orders.
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useLocation, Link } from 'react-router-dom';
 import { orderAPI, getImageUrl } from '../../services/api';
 import PaymentUpload from '../../components/PaymentUpload';
@@ -21,11 +21,7 @@ const OrderDetail = () => {
     const [showPaymentUpload, setShowPaymentUpload] = useState(false);
     const [successMessage, setSuccessMessage] = useState(location.state?.message || '');
 
-    useEffect(() => {
-        fetchOrder();
-    }, [orderId]);
-
-    const fetchOrder = async () => {
+    const fetchOrder = useCallback(async () => {
         try {
             const response = await orderAPI.getOrderById(orderId);
             setOrder(response.data.order);
@@ -34,7 +30,11 @@ const OrderDetail = () => {
         } finally {
             setLoading(false);
         }
-    };
+    }, [orderId]);
+
+    useEffect(() => {
+        fetchOrder();
+    }, [fetchOrder]);
 
     // Format price to Indonesian Rupiah
     const formatPrice = (price) => {
