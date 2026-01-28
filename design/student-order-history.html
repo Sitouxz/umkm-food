@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Student Order History - UNKLAB</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec37",
+                        "primary-dark": "#0fb32a",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102213",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "md": "0.375rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            /* IE and Edge */
+            scrollbar-width: none;
+            /* Firefox */
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark min-h-screen font-display antialiased transition-colors duration-200">
+    <div class="max-w-md mx-auto relative flex flex-col min-h-screen pb-6">
+        <!-- Header -->
+        <header
+            class="sticky top-0 z-20 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md px-4 py-4 flex items-center justify-between border-b border-neutral-200/50 dark:border-neutral-800/50">
+            <button
+                class="flex items-center justify-center size-10 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors text-neutral-800 dark:text-neutral-100">
+                <span class="material-symbols-outlined" style="font-size: 24px;">arrow_back</span>
+            </button>
+            <h1 class="text-lg font-bold text-neutral-900 dark:text-white tracking-tight flex-1 text-center pr-10">
+                Riwayat Pesanan</h1>
+        </header>
+        <!-- Filters / Chips -->
+        <div class="px-4 py-4 bg-background-light dark:bg-background-dark z-10">
+            <div class="flex gap-3 overflow-x-auto no-scrollbar pb-2">
+                <button
+                    class="flex h-9 shrink-0 items-center justify-center px-5 rounded-full bg-primary text-neutral-900 text-sm font-semibold shadow-sm transition-transform active:scale-95">
+                    Semua
+                </button>
+                <button
+                    class="flex h-9 shrink-0 items-center justify-center px-5 rounded-full bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-600 dark:text-neutral-300 text-sm font-medium transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-700">
+                    Aktif
+                </button>
+                <button
+                    class="flex h-9 shrink-0 items-center justify-center px-5 rounded-full bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-600 dark:text-neutral-300 text-sm font-medium transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-700">
+                    Selesai
+                </button>
+                <button
+                    class="flex h-9 shrink-0 items-center justify-center px-5 rounded-full bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-600 dark:text-neutral-300 text-sm font-medium transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-700">
+                    Dibatalkan
+                </button>
+            </div>
+        </div>
+        <!-- Order List -->
+        <main class="flex flex-col gap-4 px-4 pb-20">
+            <!-- Card 1: Pending Payment (Action Needed) -->
+            <div
+                class="bg-white dark:bg-neutral-800 rounded-2xl p-4 shadow-sm border border-neutral-100 dark:border-neutral-700 flex flex-col gap-4 group">
+                <div class="flex gap-4 items-start">
+                    <div class="bg-center bg-no-repeat bg-cover rounded-xl size-[72px] shrink-0 border border-neutral-100 dark:border-neutral-700"
+                        data-alt="Warung food stall logo or indonesian fried rice dish"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD5woZFVjFqxJq7VzIZjGbDg9KY4QZRIeu6xNJsvda3K9D4ePLes4LC3GpZsfk4RznlWFqHiihQjPt3Biq34kgrscGvXUjdBIvQO6ppnCRKrx_Zju3g_bQAkpI_G-BikDiXMmOUM3IiuLT5IpD71Vo7qjn-FAfWxLbrmWRwM-GV4swppRZ1RiYyQ5yhN6DUrsPQEYWZbdh2X_vbINtX4eqT5sT7psVRMjcokdHSvhYhg028Yzl7jU7gM38H0YS6pqrqNejwtonUkWzY");'>
+                    </div>
+                    <div class="flex flex-1 flex-col gap-1">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-neutral-900 dark:text-white text-base font-bold leading-tight">Warung Bu
+                                Siti</h3>
+                            <span class="text-xs font-medium text-neutral-400 dark:text-neutral-500">Just now</span>
+                        </div>
+                        <p class="text-neutral-500 dark:text-neutral-400 text-sm font-normal line-clamp-1">Nasi Goreng
+                            Spesial, Aqua Botol</p>
+                        <div class="flex justify-between items-center mt-1">
+                            <p class="text-neutral-900 dark:text-white text-sm font-bold">Rp 25.000</p>
+                            <!-- Badge -->
+                            <div
+                                class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 text-xs font-bold uppercase tracking-wide">
+                                Pending
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Action Area -->
+                <div class="border-t border-neutral-100 dark:border-neutral-700 pt-3 flex justify-end">
+                    <button
+                        class="flex w-full items-center justify-center gap-2 rounded-xl h-10 px-4 bg-primary hover:bg-primary-dark text-neutral-900 text-sm font-bold shadow-sm transition-colors active:scale-[0.98]">
+                        <span class="material-symbols-outlined" style="font-size: 18px;">upload_file</span>
+                        Upload Bukti
+                    </button>
+                </div>
+            </div>
+            <!-- Card 2: Processing -->
+            <div
+                class="bg-white dark:bg-neutral-800 rounded-2xl p-4 shadow-sm border border-neutral-100 dark:border-neutral-700 flex flex-col gap-3 group">
+                <div class="flex gap-4 items-start">
+                    <div class="bg-center bg-no-repeat bg-cover rounded-xl size-[72px] shrink-0 border border-neutral-100 dark:border-neutral-700"
+                        data-alt="Canteen food noodle dish"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAHjH1f5t1hDjALvo_DvvnEEFZfToaajfrMpxx4HI0RWa9xLkHrpafIhH-n9JVOsp6HkSydaDyABgA4Cc-uDn9z-VqQU5TNsTEkgBaeuizEoTGJgAohndaqfLcz0sqml8w9w-Lxbs4TeLGI7n742YhlGwdijPBhPBydm2PDB5nZyTeAfVzOVt91KvdGaaE5U976SEpMUC46QznnJOgQAGqpKwbfpz3HlKmRg_p-gNzZRLtVwPdNzH91AXTyYJoMf4hpTx8caPgsjnUd");'>
+                    </div>
+                    <div class="flex flex-1 flex-col gap-1">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-neutral-900 dark:text-white text-base font-bold leading-tight">Kantin Asrama
+                            </h3>
+                            <span class="text-xs font-medium text-neutral-400 dark:text-neutral-500">10m ago</span>
+                        </div>
+                        <p class="text-neutral-500 dark:text-neutral-400 text-sm font-normal line-clamp-1">Mie Goreng
+                            Telur, Kerupuk</p>
+                        <div class="flex justify-between items-center mt-1">
+                            <p class="text-neutral-900 dark:text-white text-sm font-bold">Rp 15.000</p>
+                            <!-- Badge -->
+                            <div
+                                class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 text-xs font-bold uppercase tracking-wide">
+                                Processing
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 3: Completed -->
+            <div
+                class="bg-white dark:bg-neutral-800 rounded-2xl p-4 shadow-sm border border-neutral-100 dark:border-neutral-700 flex flex-col gap-3 group opacity-90 hover:opacity-100 transition-opacity">
+                <div class="flex gap-4 items-start">
+                    <div class="bg-center bg-no-repeat bg-cover rounded-xl size-[72px] shrink-0 border border-neutral-100 dark:border-neutral-700 grayscale-[20%]"
+                        data-alt="Meatball soup bakso"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAJD-ocjMlmYK8TgYEA1sL284lG9XJMd3zcsVH_TN0B9-hZT2lIxkjxE2VpO_6wdI--fhOjOEmezca1UC4LV1A0Z78dDX0gAYfZIf54_1JILOPw12qjfsiRimcSnm6vkPqrUIyr3Xtfl6V2bZTvrIoAsLRCogakOwA6UFA9sbbtHqQ7DRuxyyRx2sfMbxj05s26H9d5QhnnqpYzffkMdCGmcR9znLF6AH7zpil_qVO0sCDVLHCe1taoLYU5uil8yvIqPol-xAMKTqA2");'>
+                    </div>
+                    <div class="flex flex-1 flex-col gap-1">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-neutral-900 dark:text-white text-base font-bold leading-tight">Bakso Mas Jo
+                            </h3>
+                            <span class="text-xs font-medium text-neutral-400 dark:text-neutral-500">12 Oct</span>
+                        </div>
+                        <p class="text-neutral-500 dark:text-neutral-400 text-sm font-normal line-clamp-1">Bakso Urat
+                            Besar, Es Jeruk</p>
+                        <div class="flex justify-between items-center mt-1">
+                            <p class="text-neutral-900 dark:text-white text-sm font-bold">Rp 18.000</p>
+                            <!-- Badge -->
+                            <div
+                                class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary/20 dark:bg-primary/10 text-green-800 dark:text-green-300 text-xs font-bold uppercase tracking-wide">
+                                Completed
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Reorder Button (Implicit CTA for history) -->
+                <div class="border-t border-neutral-100 dark:border-neutral-700 pt-3 flex justify-start">
+                    <button
+                        class="text-primary hover:text-primary-dark dark:hover:text-primary text-sm font-semibold flex items-center gap-1">
+                        <span class="material-symbols-outlined" style="font-size: 18px;">refresh</span>
+                        Pesan Lagi
+                    </button>
+                </div>
+            </div>
+            <!-- Card 4: Completed (Older) -->
+            <div
+                class="bg-white dark:bg-neutral-800 rounded-2xl p-4 shadow-sm border border-neutral-100 dark:border-neutral-700 flex flex-col gap-3 group opacity-90">
+                <div class="flex gap-4 items-start">
+                    <div class="bg-center bg-no-repeat bg-cover rounded-xl size-[72px] shrink-0 border border-neutral-100 dark:border-neutral-700 grayscale-[20%]"
+                        data-alt="Crispy fried chicken ayam geprek"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCrdqU33sTavrUX-ENFnQBmW6ruaNsHbxFDmxqlQqP2Qyq3poqikv961eBXCac76e0sHjplZC06gNSaZPGINXA1x_0zSlF7NNy97cfCKS_ytP0mS_ZYeg-JTxl0h_wR3Gg9_2Q-0c1V2Z-pgzlt45THKZLnMJtXV_pgqaYeJGq0wD774OPBXsxbSqAN348-tuhCI8SVy2Od2R6tcmIm7gdiOHIMFjeP9MflMZVXtbh8jzEwXHq0mGEPyfWEwfjYLjd4WdGGK5kioehc");'>
+                    </div>
+                    <div class="flex flex-1 flex-col gap-1">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-neutral-900 dark:text-white text-base font-bold leading-tight">Ayam Geprek
+                                Juara</h3>
+                            <span class="text-xs font-medium text-neutral-400 dark:text-neutral-500">10 Oct</span>
+                        </div>
+                        <p class="text-neutral-500 dark:text-neutral-400 text-sm font-normal line-clamp-1">Paket Ayam
+                            Geprek Level 5</p>
+                        <div class="flex justify-between items-center mt-1">
+                            <p class="text-neutral-900 dark:text-white text-sm font-bold">Rp 22.000</p>
+                            <!-- Badge -->
+                            <div
+                                class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary/20 dark:bg-primary/10 text-green-800 dark:text-green-300 text-xs font-bold uppercase tracking-wide">
+                                Completed
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 5: Canceled -->
+            <div
+                class="bg-white dark:bg-neutral-800 rounded-2xl p-4 shadow-sm border border-neutral-100 dark:border-neutral-700 flex flex-col gap-3 group opacity-75">
+                <div class="flex gap-4 items-start">
+                    <div class="bg-center bg-no-repeat bg-cover rounded-xl size-[72px] shrink-0 border border-neutral-100 dark:border-neutral-700 grayscale"
+                        data-alt="Fruit salad bowl"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBg-8f9vge4TY9sAYIu1sdMnRWQukdQVQlhBTqaZs_AHKu0U5zRtFcm4QCz2sU2-azlb1jVyP_Lq6Q178pd4LZU8sGmlXebsHTJL9eCGy2fUIMn9Q5kXO4hM0Spn3OFUMnp8Zkz5hQ-DxKUrzvIeKvEvSbyalgNrLOYCfcEezFEzHB8yeqcEXndc_g3jy-6unjph6fIazlfQ_BRF8nxl-k2FnXmYKM-40uvJcYs8HwcJe_kVB5VEVMfNj1Jc9Drh35E4i4SCE9atrFH");'>
+                    </div>
+                    <div class="flex flex-1 flex-col gap-1">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-neutral-900 dark:text-white text-base font-bold leading-tight">Salad Buah
+                                Segar</h3>
+                            <span class="text-xs font-medium text-neutral-400 dark:text-neutral-500">08 Oct</span>
+                        </div>
+                        <p class="text-neutral-500 dark:text-neutral-400 text-sm font-normal line-clamp-1">Salad Buah
+                            Large</p>
+                        <div class="flex justify-between items-center mt-1">
+                            <p class="text-neutral-400 dark:text-neutral-500 text-sm font-medium line-through">Rp 30.000
+                            </p>
+                            <!-- Badge -->
+                            <div
+                                class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-neutral-100 dark:bg-neutral-700 text-neutral-600 dark:text-neutral-300 text-xs font-bold uppercase tracking-wide">
+                                Canceled
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

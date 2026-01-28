@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Restaurant Menu Details</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Config -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec37",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102213",
+                        "surface-dark": "#1A2E1D",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            /* IE and Edge */
+            scrollbar-width: none;
+            /* Firefox */
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-[#111812] dark:text-gray-100 antialiased selection:bg-primary selection:text-black">
+    <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden pb-24">
+        <!-- Top App Bar -->
+        <div
+            class="sticky top-0 z-50 flex items-center bg-white/90 dark:bg-background-dark/90 backdrop-blur-md p-4 justify-between border-b border-gray-100 dark:border-gray-800 transition-colors">
+            <button
+                class="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-surface-dark transition-colors">
+                <span class="material-symbols-outlined text-[#111812] dark:text-white"
+                    style="font-size: 24px;">arrow_back</span>
+            </button>
+            <div class="flex gap-2">
+                <button
+                    class="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-surface-dark transition-colors">
+                    <span class="material-symbols-outlined text-[#111812] dark:text-white"
+                        style="font-size: 24px;">search</span>
+                </button>
+                <button
+                    class="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-surface-dark transition-colors">
+                    <span class="material-symbols-outlined text-[#111812] dark:text-white"
+                        style="font-size: 24px;">more_horiz</span>
+                </button>
+            </div>
+        </div>
+        <!-- Restaurant Header -->
+        <div class="flex p-4 @container bg-white dark:bg-background-dark">
+            <div class="flex w-full flex-col gap-4">
+                <div class="flex gap-4 flex-row items-start">
+                    <div class="bg-center bg-no-repeat bg-cover rounded-xl h-28 w-28 shrink-0 shadow-sm"
+                        data-alt="Small cozy Indonesian warung restaurant storefront with wooden tables"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBTIqTR_W_EYSgs76vjzDMFl1_WA92bcEGy2PU18kWOu_1EBLE2JbmY5ZV4BFzhoFlmRQDexxIibgqZg_FEz7DLuHsCAa-Q8b0cNLlx705oKoTX1TwPR6HU4Z5LEp7klDHXKZYeBLFswxwn6aj0ldMp57AtJ19GKKX8ducsMmVhGX5rsPus-WEmeBB_HW2M71lhwcxoV3MZH5XJkHofpOnhSefcNTiN5yMro5fVu9avZIG7fSWP9ewRMHKRms4s085q2tAOhqC8rsYs");'>
+                    </div>
+                    <div class="flex flex-col flex-1 gap-1">
+                        <h1 class="text-[#111812] dark:text-white text-2xl font-bold leading-tight tracking-tight">
+                            Warung Nasi Goreng Unklab</h1>
+                        <div
+                            class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-600 dark:text-gray-400">
+                            <span class="flex items-center gap-1 text-yellow-500 font-bold"><span
+                                    class="material-symbols-outlined filled text-[16px]">star</span> 4.8</span>
+                            <span>•</span>
+                            <span>1.2km</span>
+                            <span>•</span>
+                            <span>Indonesian</span>
+                        </div>
+                        <div class="flex items-center gap-2 mt-1">
+                            <span
+                                class="inline-flex items-center rounded-md bg-green-100 dark:bg-green-900/30 px-2 py-0.5 text-xs font-medium text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20">Open</span>
+                            <span class="text-sm text-gray-500 dark:text-gray-400">08:00 - 17:00</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Promo Banner / Context -->
+                <div class="flex w-full items-center justify-between rounded-lg bg-primary/10 p-3 dark:bg-primary/5">
+                    <div class="flex items-center gap-3">
+                        <div class="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-black">
+                            <span class="material-symbols-outlined text-[18px]">school</span>
+                        </div>
+                        <p class="text-sm font-medium text-gray-900 dark:text-gray-100">Student Promo Available</p>
+                    </div>
+                    <span class="material-symbols-outlined text-gray-400 text-[20px]">chevron_right</span>
+                </div>
+            </div>
+        </div>
+        <!-- Category Tabs (Sticky) -->
+        <div
+            class="sticky top-[72px] z-40 bg-white/95 dark:bg-background-dark/95 backdrop-blur-sm border-b border-gray-100 dark:border-gray-800 shadow-sm">
+            <div class="flex gap-3 px-4 py-3 overflow-x-auto no-scrollbar">
+                <button
+                    class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-[#111812] dark:bg-primary px-5 transition-transform active:scale-95">
+                    <span class="text-white dark:text-black text-sm font-semibold">Makanan</span>
+                </button>
+                <button
+                    class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-gray-100 dark:bg-surface-dark px-5 transition-transform active:scale-95 hover:bg-gray-200 dark:hover:bg-gray-800">
+                    <span class="text-[#111812] dark:text-gray-300 text-sm font-medium">Minuman</span>
+                </button>
+                <button
+                    class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-gray-100 dark:bg-surface-dark px-5 transition-transform active:scale-95 hover:bg-gray-200 dark:hover:bg-gray-800">
+                    <span class="text-[#111812] dark:text-gray-300 text-sm font-medium">Snack</span>
+                </button>
+                <button
+                    class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-gray-100 dark:bg-surface-dark px-5 transition-transform active:scale-95 hover:bg-gray-200 dark:hover:bg-gray-800">
+                    <span class="text-[#111812] dark:text-gray-300 text-sm font-medium">Paket Hemat</span>
+                </button>
+            </div>
+        </div>
+        <!-- Menu Section: Makanan -->
+        <div class="flex flex-col bg-white dark:bg-background-dark">
+            <h2 class="text-[#111812] dark:text-white text-[20px] font-bold leading-tight px-4 pb-2 pt-6">Makanan</h2>
+            <!-- Item 1 -->
+            <div
+                class="flex gap-4 bg-white dark:bg-background-dark px-4 py-4 border-b border-gray-50 dark:border-gray-800/50">
+                <div class="flex items-start gap-4 flex-1">
+                    <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-xl size-[84px] shrink-0"
+                        data-alt="Plate of indonesian nasi goreng with sunny side up egg"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAoLGl3B1_9dHqDSU25jALXJlUohEW-iMSUpMhGjG7u1f9AUbBcdAlk5irGNIK3SI8Pc2tAaUc_X8vQ1DQd5rMfI48I09m1nO9Kj52_l7Bb9X9uJaU-A8JZ1B80EdpO-hR5WuHZYBpebfdtLf6--7ltQiyFYTFChuN-igHJ11U4fHkcrLYIOVswwtNi2pmZJRUfMB10neNGAKNh7j3YRWwDo8uoHSMl4DU2cdXfDnLcVZYrgshkuZOZ_9tcVpZ0Ji3WuLJ8boxagC81");'>
+                    </div>
+                    <div class="flex flex-1 flex-col justify-between h-full min-h-[84px]">
+                        <div>
+                            <p class="text-[#111812] dark:text-white text-base font-semibold leading-tight mb-1">Nasi
+                                Goreng Spesial</p>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-snug line-clamp-2">
+                                Nasi goreng dengan telur, ayam suwir, bakso, dan kerupuk udang.</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <p class="text-[#111812] dark:text-white text-[15px] font-bold">Rp 15.000</p>
+                            <p
+                                class="text-orange-600 dark:text-orange-400 text-xs font-medium bg-orange-50 dark:bg-orange-900/20 px-1.5 py-0.5 rounded">
+                                Sisa: 5 porsi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Item 2 -->
+            <div
+                class="flex gap-4 bg-white dark:bg-background-dark px-4 py-4 border-b border-gray-50 dark:border-gray-800/50">
+                <div class="flex items-start gap-4 flex-1">
+                    <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-xl size-[84px] shrink-0"
+                        data-alt="Fried chicken with spicy sambal and fresh vegetables on wooden plate"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBaSMvRZ2bDgL7P3qdDhvU9vi9SsTvQvcgtwKoO9RExjNzGU8MqDFdyKTFVx1cVV2uh1Oeg7xt2aLZtoU7hgdMJMYCb6f0b_bGZ-E_5Zu7UfSMzJiDWO81-lwFNxwz52EhNCtzY-lAzHQPMhKqNSicOcgTXTMEbBMIawoozq_6HplhY8q56RugX10SY1g_GheEJZG-yXKs1T7CwD13B73feYjmWrizbEpPzcd7kAOzXa3gDSWU-0dsLRNhJ04NkJczpv6SBeKz0kazd");'>
+                    </div>
+                    <div class="flex flex-1 flex-col justify-between h-full min-h-[84px]">
+                        <div>
+                            <p class="text-[#111812] dark:text-white text-base font-semibold leading-tight mb-1">Ayam
+                                Lalapan</p>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-snug line-clamp-2">
+                                Ayam goreng bumbu kuning dengan sambal terasi segar dan lalapan.</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <p class="text-[#111812] dark:text-white text-[15px] font-bold">Rp 20.000</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Quantity Control Active Example -->
+                <div class="flex flex-col justify-end shrink-0">
+                    <div
+                        class="flex items-center gap-2 bg-gray-50 dark:bg-surface-dark rounded-full p-1 border border-gray-100 dark:border-gray-700">
+                        <button
+                            class="flex h-7 w-7 items-center justify-center rounded-full bg-white dark:bg-gray-700 shadow-sm text-black dark:text-white cursor-pointer hover:bg-gray-100 transition-colors">
+                            <span class="material-symbols-outlined text-[16px]">remove</span>
+                        </button>
+                        <span class="text-sm font-semibold w-3 text-center dark:text-white">1</span>
+                        <button
+                            class="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-black cursor-pointer hover:bg-primary/90 transition-colors">
+                            <span class="material-symbols-outlined text-[16px]">add</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Item 3 -->
+            <div
+                class="flex gap-4 bg-white dark:bg-background-dark px-4 py-4 border-b border-gray-50 dark:border-gray-800/50">
+                <div class="flex items-start gap-4 flex-1">
+                    <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-xl size-[84px] shrink-0"
+                        data-alt="Bowl of spicy meatball soup bakso"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCBFF1tpty3C6SkLRNkoVoo7TJTFRN47y-4TArhPNnkwWC6kXaVnDGr6AZ8wIQuss8rOozyREQh3-44ecGZH7JUy34WcVu9B1WZJjthtk3fwxJVTAKda8QTmWeuVBtoeKR5iwv8Y-WNZf0cN4w23e3FXhYFS2mbmW5qNHQCpTFIxwIf4-iArm-3XpckXmWAj0TJ9N1NAtk58RvHRnmPid5-9fDFpcs8AeZOcx60FkHR04Q5cbb3Z9bb_Xh_ROelRKEpl6aS_7TbrIbK");'>
+                    </div>
+                    <div class="flex flex-1 flex-col justify-between h-full min-h-[84px]">
+                        <div>
+                            <p class="text-[#111812] dark:text-white text-base font-semibold leading-tight mb-1">Bakso
+                                Urat Jumbo</p>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-snug line-clamp-2">
+                                Bakso urat besar dengan kuah kaldu sapi asli.</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <p class="text-[#111812] dark:text-white text-[15px] font-bold">Rp 18.000</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-col justify-end shrink-0">
+                    <button
+                        class="flex h-8 w-8 items-center justify-center rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-surface-dark text-primary cursor-pointer hover:bg-gray-50">
+                        <span class="material-symbols-outlined text-[20px]">add</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Menu Section: Minuman -->
+        <div class="flex flex-col bg-white dark:bg-background-dark pb-8">
+            <h2 class="text-[#111812] dark:text-white text-[20px] font-bold leading-tight px-4 pb-2 pt-6">Minuman</h2>
+            <!-- Item 4 -->
+            <div
+                class="flex gap-4 bg-white dark:bg-background-dark px-4 py-4 border-b border-gray-50 dark:border-gray-800/50">
+                <div class="flex items-start gap-4 flex-1">
+                    <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-xl size-[84px] shrink-0"
+                        data-alt="Glass of iced tea with lemon slice"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAiPc6RUjdOU64XCtZ1QDh08j6NGbNWKmn2SzDiSI3I_wQLfVNbnr1SXbADLxzLfBUmKX8GxlUOlM9RFpS7RyOYTcezovPBrtNtAKqjfC6vxWrfonLHaN5QLweqKLm328-IKx81Jt58Y_UdF13StPYRBF4yoSsAbh1ZWRaZ-LS42oKwG0m0andlzwxcuYn9S7fBH2twYaORsdmN27r3EzHRR6-EM_uzQ3qSMpm4YckKhvQFuVO4in26nfhf7ffk5qBc1dCC0MeTupxr");'>
+                    </div>
+                    <div class="flex flex-1 flex-col justify-between h-full min-h-[84px]">
+                        <div>
+                            <p class="text-[#111812] dark:text-white text-base font-semibold leading-tight mb-1">Es Teh
+                                Manis</p>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-snug line-clamp-2">
+                                Teh manis dingin menyegarkan.</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <p class="text-[#111812] dark:text-white text-[15px] font-bold">Rp 5.000</p>
+                            <p class="text-green-600 dark:text-green-400 text-xs font-medium">Ready Stock</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Quantity Control Active Example -->
+                <div class="flex flex-col justify-end shrink-0">
+                    <div
+                        class="flex items-center gap-2 bg-gray-50 dark:bg-surface-dark rounded-full p-1 border border-gray-100 dark:border-gray-700">
+                        <button
+                            class="flex h-7 w-7 items-center justify-center rounded-full bg-white dark:bg-gray-700 shadow-sm text-black dark:text-white cursor-pointer hover:bg-gray-100 transition-colors">
+                            <span class="material-symbols-outlined text-[16px]">remove</span>
+                        </button>
+                        <span class="text-sm font-semibold w-3 text-center dark:text-white">2</span>
+                        <button
+                            class="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-black cursor-pointer hover:bg-primary/90 transition-colors">
+                            <span class="material-symbols-outlined text-[16px]">add</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Item 5 -->
+            <div
+                class="flex gap-4 bg-white dark:bg-background-dark px-4 py-4 border-b border-gray-50 dark:border-gray-800/50">
+                <div class="flex items-start gap-4 flex-1">
+                    <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-xl size-[84px] shrink-0"
+                        data-alt="Fresh orange juice in a glass"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB_3VuK3vWusAIyQZ_6AuAJErogmJX7cscnPGE2aU9BDbZqWdd3JuZcW_zgKC8ZEs6kGSSF72bLwvsI_b7_uaFdpinD91_Ev_cMVdwtSY3BcMZe_jcdKzt7HBFyj1XWV4lZWiM0g9hPc4v4FXWQ_3PCFJYi3R2bq951LSwsvJjss9RDaHvH4d_lGJxaVBsQLxPVz7V16sD5PAQjl7zUjawPQKc92Eq2Zm-tgjse6GuJujgSbtf77qYbkdIMRRFxoOU4NuHmiemy0CE9");'>
+                    </div>
+                    <div class="flex flex-1 flex-col justify-between h-full min-h-[84px]">
+                        <div>
+                            <p class="text-[#111812] dark:text-white text-base font-semibold leading-tight mb-1">Jus
+                                Jeruk</p>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-snug line-clamp-2">
+                                Jus jeruk peras murni tanpa gula tambahan.</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <p class="text-[#111812] dark:text-white text-[15px] font-bold">Rp 12.000</p>
+                            <p class="text-red-500 text-xs font-bold">Habis</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-col justify-end shrink-0">
+                    <button
+                        class="flex h-8 w-8 items-center justify-center rounded-full border border-gray-100 bg-gray-100 dark:bg-gray-800 dark:border-gray-700 text-gray-400 cursor-not-allowed"
+                        disabled="">
+                        <span class="material-symbols-outlined text-[20px]">add</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Floating Cart Bar -->
+        <div
+            class="fixed bottom-0 left-0 right-0 p-4 pb-8 bg-gradient-to-t from-white via-white to-transparent dark:from-background-dark dark:via-background-dark pointer-events-none z-50">
+            <div
+                class="pointer-events-auto flex items-center justify-between rounded-full bg-[#111812] dark:bg-surface-dark dark:border dark:border-gray-700 shadow-xl p-2 pr-2 pl-6 cursor-pointer transform transition hover:scale-[1.01] active:scale-[0.99]">
+                <div class="flex flex-col">
+                    <p class="text-white text-sm font-bold">3 Items</p>
+                    <p class="text-gray-400 text-xs">Total: <span class="text-primary font-bold">Rp 30.000</span></p>
+                </div>
+                <div class="flex items-center gap-2 bg-primary rounded-full px-5 py-2.5">
+                    <span class="text-black text-sm font-bold">Checkout</span>
+                    <span class="material-symbols-outlined text-black text-[18px] font-bold">arrow_forward</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

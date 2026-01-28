@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec37",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102213",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1A261C",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display antialiased text-slate-900 dark:text-slate-100 pb-28">
+    <!-- Top App Bar -->
+    <div
+        class="sticky top-0 z-40 bg-surface-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 py-3 flex items-center justify-between transition-colors duration-300">
+        <div class="flex items-center gap-3">
+            <div class="h-10 w-10 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden ring-2 ring-primary/20">
+                <img alt="Admin Profile" class="h-full w-full object-cover"
+                    data-alt="Professional profile portrait of an admin user"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuABtWM--nZsxK_FUrptDzBjgZiCqw4V4giDxQ_KxhV5KFwh9lN6KcCfrlo0oiIW2VXJ3TRyJCdrG4AGKYczhAW5w5THQ0Lqa4SJMmwL1Yx4Xk5dFUH58gTJh18os5bCLPQnWdf7Fol0nN5v1A00akgGoEkCGGGcVj7YnV4QIsCngHmSuHpr9qd1_dkOuqDwCAs9bSOPZFWJg65xfkl_kndYsSE55uWqgXAto-JVPlpDHDghjh_I5jjqHTPGghb4CjwZNvkkcpqOT8g4" />
+            </div>
+            <div>
+                <h1 class="text-sm font-medium text-slate-500 dark:text-slate-400 leading-tight">Welcome back</h1>
+                <h2 class="text-base font-bold text-slate-900 dark:text-white leading-tight">Admin</h2>
+            </div>
+        </div>
+        <button class="relative p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            <span class="material-symbols-outlined text-slate-600 dark:text-slate-300">notifications</span>
+            <span
+                class="absolute top-2 right-2 h-2.5 w-2.5 rounded-full bg-primary ring-2 ring-white dark:ring-background-dark animate-pulse"></span>
+        </button>
+    </div>
+    <!-- Main Content -->
+    <main class="p-4 space-y-6">
+        <!-- Metrics Grid -->
+        <div class="grid grid-cols-2 gap-4">
+            <!-- Students Card -->
+            <div
+                class="bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800/50 flex flex-col gap-3">
+                <div class="flex items-start justify-between">
+                    <div class="p-2 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                        <span class="material-symbols-outlined text-blue-600 dark:text-blue-400">school</span>
+                    </div>
+                    <span class="text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full">+5.2%</span>
+                </div>
+                <div>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Total Students</p>
+                    <p class="text-2xl font-bold text-slate-900 dark:text-white mt-1">2,340</p>
+                </div>
+            </div>
+            <!-- UMKMs Card -->
+            <div
+                class="bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800/50 flex flex-col gap-3">
+                <div class="flex items-start justify-between">
+                    <div class="p-2 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
+                        <span class="material-symbols-outlined text-purple-600 dark:text-purple-400">storefront</span>
+                    </div>
+                    <span class="text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full">+2 New</span>
+                </div>
+                <div>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Active UMKMs</p>
+                    <p class="text-2xl font-bold text-slate-900 dark:text-white mt-1">45</p>
+                </div>
+            </div>
+            <!-- Daily Orders - Full Width on mobile grid -->
+            <div
+                class="col-span-2 bg-surface-light dark:bg-surface-dark p-5 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800/50 flex items-center justify-between relative overflow-hidden group">
+                <div
+                    class="absolute right-0 top-0 h-full w-1/3 bg-gradient-to-l from-primary/10 to-transparent pointer-events-none">
+                </div>
+                <div class="flex flex-col gap-1 z-10">
+                    <div class="flex items-center gap-2 mb-2">
+                        <div class="p-1.5 bg-primary/20 rounded-md">
+                            <span
+                                class="material-symbols-outlined text-green-700 dark:text-green-400 text-sm">shopping_cart</span>
+                        </div>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Daily Orders</p>
+                    </div>
+                    <p class="text-3xl font-bold text-slate-900 dark:text-white">128</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">~ Rp 3.2M Estimated Revenue</p>
+                </div>
+                <div class="flex flex-col items-end z-10">
+                    <span class="flex items-center gap-1 text-sm font-bold text-primary">
+                        <span class="material-symbols-outlined text-base">trending_up</span>
+                        12%
+                    </span>
+                    <span class="text-xs text-slate-400 dark:text-slate-500">vs yesterday</span>
+                </div>
+            </div>
+        </div>
+        <!-- Weekly Chart -->
+        <div
+            class="bg-surface-light dark:bg-surface-dark p-5 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800/50">
+            <div class="flex justify-between items-end mb-6">
+                <div>
+                    <h3 class="text-base font-semibold text-slate-900 dark:text-white">Weekly Order Trends</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Order volume last 7 days</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-xl font-bold text-slate-900 dark:text-white">850</p>
+                    <p class="text-xs text-primary font-medium">+8% Growth</p>
+                </div>
+            </div>
+            <div class="relative w-full h-40">
+                <svg class="w-full h-full overflow-visible" viewbox="0 0 350 150">
+                    <defs>
+                        <lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+                            <stop offset="0%" stop-color="#13ec37" stop-opacity="0.2"></stop>
+                            <stop offset="100%" stop-color="#13ec37" stop-opacity="0"></stop>
+                        </lineargradient>
+                    </defs>
+                    <!-- Area -->
+                    <path d="M0,120 Q30,110 50,80 T100,70 T150,90 T200,40 T250,50 T300,30 T350,60 V150 H0 Z"
+                        fill="url(#chartGradient)"></path>
+                    <!-- Line -->
+                    <path d="M0,120 Q30,110 50,80 T100,70 T150,90 T200,40 T250,50 T300,30 T350,60" fill="none"
+                        stroke="#13ec37" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+                    <!-- Points -->
+                    <circle cx="200" cy="40" fill="#ffffff" r="4" stroke="#13ec37" stroke-width="2"></circle>
+                    <circle cx="300" cy="30" fill="#ffffff" r="4" stroke="#13ec37" stroke-width="2"></circle>
+                </svg>
+            </div>
+            <div class="flex justify-between mt-2 px-1">
+                <span class="text-[10px] text-slate-400 font-medium">Mon</span>
+                <span class="text-[10px] text-slate-400 font-medium">Tue</span>
+                <span class="text-[10px] text-slate-400 font-medium">Wed</span>
+                <span class="text-[10px] text-slate-400 font-medium">Thu</span>
+                <span class="text-[10px] text-slate-400 font-medium">Fri</span>
+                <span class="text-[10px] text-slate-400 font-medium">Sat</span>
+                <span class="text-[10px] text-slate-400 font-medium">Sun</span>
+            </div>
+        </div>
+        <!-- Pending Approvals Action -->
+        <button
+            class="w-full bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800/50 flex items-center justify-between group active:scale-[0.98] transition-all">
+            <div class="flex items-center gap-4">
+                <div class="h-12 w-12 rounded-full bg-amber-50 dark:bg-amber-900/20 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-amber-600 dark:text-amber-500">verified_user</span>
+                </div>
+                <div class="text-left">
+                    <h3
+                        class="text-base font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">
+                        Pending Approvals</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Review new vendor requests</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="bg-primary text-[#111812] text-xs font-bold px-2.5 py-1 rounded-full">5 New</span>
+                <span class="material-symbols-outlined text-slate-400">chevron_right</span>
+            </div>
+        </button>
+        <!-- System Health Widget -->
+        <div
+            class="bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800/50">
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2">
+                    <span class="relative flex h-3 w-3">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+                    </span>
+                    <h3 class="text-sm font-semibold text-slate-900 dark:text-white">System Operational</h3>
+                </div>
+                <span class="text-xs text-slate-500 dark:text-slate-400">Database: Healthy</span>
+            </div>
+            <div class="space-y-2">
+                <div class="flex justify-between text-xs text-slate-500 dark:text-slate-400">
+                    <span>Server Load</span>
+                    <span>42%</span>
+                </div>
+                <div class="h-2 w-full bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
+                    <div class="h-full bg-primary rounded-full" style="width: 42%"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Bottom Navigation -->
+    <nav
+        class="fixed bottom-0 left-0 right-0 z-50 bg-surface-light/95 dark:bg-background-dark/95 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800 pb-6 pt-2 px-6">
+        <ul class="flex justify-between items-center">
+            <li>
+                <a class="flex flex-row items-center gap-2 group" href="#">
+                    <div class="p-1.5 rounded-xl bg-primary/10 group-hover:bg-primary/20 transition-colors">
+                        <span class="material-symbols-outlined text-primary fill-1 text-3xl">dashboard</span>
+                    </div>
+                    <span class="text-xs font-medium text-primary">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a class="flex flex-row items-center gap-2 group" href="#">
+                    <div
+                        class="p-1.5 rounded-xl group-hover:bg-slate-100 dark:group-hover:bg-slate-800 transition-colors">
+                        <span
+                            class="material-symbols-outlined text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300 text-3xl">group</span>
+                    </div>
+                    <span
+                        class="text-xs font-medium text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300">Users</span>
+                </a>
+            </li>
+            <li>
+                <a class="flex flex-row items-center gap-2 group" href="#">
+                    <div
+                        class="p-1.5 rounded-xl group-hover:bg-slate-100 dark:group-hover:bg-slate-800 transition-colors">
+                        <span
+                            class="material-symbols-outlined text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300 text-3xl">store</span>
+                    </div>
+                    <span
+                        class="text-xs font-medium text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300">Vendors</span>
+                </a>
+            </li>
+            <li>
+                <a class="flex flex-row items-center gap-2 group" href="#">
+                    <div
+                        class="p-1.5 rounded-xl group-hover:bg-slate-100 dark:group-hover:bg-slate-800 transition-colors">
+                        <span
+                            class="material-symbols-outlined text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300 text-3xl">settings</span>
+                    </div>
+                    <span
+                        class="text-xs font-medium text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300">Settings</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</body>
+
+</html>

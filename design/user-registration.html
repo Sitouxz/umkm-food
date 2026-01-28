@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Student Registration - UNKLAB Food</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec37",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102213",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#182e1b",
+                        "text-main": "#111812",
+                        "text-muted": "#618968",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Custom scrollbar hide for cleaner mobile look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-text-main dark:text-white transition-colors duration-200">
+    <div
+        class="relative mx-auto flex h-full min-h-screen w-full max-w-md flex-col overflow-x-hidden bg-surface-light dark:bg-surface-dark shadow-xl">
+        <!-- Top App Bar -->
+        <div
+            class="sticky top-0 z-10 flex items-center bg-surface-light/80 dark:bg-surface-dark/80 backdrop-blur-md p-4 pb-2 justify-between">
+            <button
+                class="text-text-main dark:text-white flex size-12 shrink-0 items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-white/10 transition-colors">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </button>
+            <h2
+                class="text-text-main dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">
+                Sign Up</h2>
+        </div>
+        <!-- Scrollable Content -->
+        <div class="flex-1 overflow-y-auto no-scrollbar pb-8">
+            <!-- Headline Section -->
+            <div class="px-6 pt-4 pb-2">
+                <h1 class="text-text-main dark:text-white tracking-tight text-[32px] font-extrabold leading-[1.1] mb-2">
+                    Join the <span class="text-primary">Food Network</span>
+                </h1>
+                <p class="text-text-muted dark:text-gray-400 text-base font-medium leading-relaxed">
+                    Order from local UNKLAB vendors and get delivery straight to your dorm.
+                </p>
+            </div>
+            <!-- Form Fields -->
+            <div class="flex flex-col gap-5 px-6 pt-6">
+                <!-- Full Name -->
+                <div class="group">
+                    <label class="block text-sm font-semibold text-text-main dark:text-gray-200 mb-2">Full Name</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <span class="material-symbols-outlined text-text-muted">person</span>
+                        </div>
+                        <input
+                            class="block w-full rounded-xl border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-white/5 pl-10 pr-4 py-3.5 text-text-main dark:text-white placeholder-text-muted dark:placeholder-gray-500 focus:border-primary focus:ring-primary focus:ring-1 transition-all duration-200"
+                            placeholder="e.g. John Doe" type="text" />
+                    </div>
+                </div>
+                <!-- UNKLAB Email -->
+                <div class="group">
+                    <label class="block text-sm font-semibold text-text-main dark:text-gray-200 mb-2">UNKLAB
+                        Email</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <span class="material-symbols-outlined text-text-muted">mail</span>
+                        </div>
+                        <input
+                            class="block w-full rounded-xl border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-white/5 pl-10 pr-4 py-3.5 text-text-main dark:text-white placeholder-text-muted dark:placeholder-gray-500 focus:border-primary focus:ring-primary focus:ring-1 transition-all duration-200"
+                            placeholder="student@unklab.ac.id" type="email" />
+                    </div>
+                </div>
+                <!-- Phone Number -->
+                <div class="group">
+                    <label class="block text-sm font-semibold text-text-main dark:text-gray-200 mb-2">Phone
+                        Number</label>
+                    <div class="relative flex">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none z-10">
+                            <span class="material-symbols-outlined text-text-muted">call</span>
+                        </div>
+                        <input
+                            class="block w-full rounded-xl border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-white/5 pl-10 pr-4 py-3.5 text-text-main dark:text-white placeholder-text-muted dark:placeholder-gray-500 focus:border-primary focus:ring-primary focus:ring-1 transition-all duration-200"
+                            placeholder="+62 812 3456 7890" type="tel" />
+                    </div>
+                </div>
+                <!-- Delivery Point (Dropdown) -->
+                <div class="group relative">
+                    <label class="block text-sm font-semibold text-text-main dark:text-gray-200 mb-2">Delivery
+                        Point</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <span class="material-symbols-outlined text-text-muted">location_on</span>
+                        </div>
+                        <select
+                            class="block w-full appearance-none rounded-xl border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-white/5 pl-10 pr-10 py-3.5 text-text-main dark:text-white focus:border-primary focus:ring-primary focus:ring-1 transition-all duration-200">
+                            <option disabled="" selected="" value="">Select Dorm or Boarding House</option>
+                            <option value="crystal">Crystal Dormitory</option>
+                            <option value="edelweiss">Edelweiss Dormitory</option>
+                            <option value="annex">Annex Dormitory</option>
+                            <option value="jasmine">Jasmine Dormitory</option>
+                            <option value="gentlemen">Gentlemen's Hall</option>
+                            <option value="off_campus">Off-Campus Boarding House</option>
+                        </select>
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                            <span class="material-symbols-outlined text-text-muted">expand_more</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-text-muted mt-1.5 ml-1">Required for accurate delivery estimates.</p>
+                </div>
+                <!-- Password -->
+                <div class="grid grid-cols-1 gap-5">
+                    <div class="group">
+                        <label
+                            class="block text-sm font-semibold text-text-main dark:text-gray-200 mb-2">Password</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <span class="material-symbols-outlined text-text-muted">lock</span>
+                            </div>
+                            <input
+                                class="block w-full rounded-xl border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-white/5 pl-10 pr-10 py-3.5 text-text-main dark:text-white placeholder-text-muted dark:placeholder-gray-500 focus:border-primary focus:ring-primary focus:ring-1 transition-all duration-200"
+                                placeholder="••••••••" type="password" />
+                            <button
+                                class="absolute inset-y-0 right-0 pr-3 flex items-center text-text-muted hover:text-text-main dark:hover:text-white transition-colors">
+                                <span class="material-symbols-outlined text-xl">visibility_off</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <label class="block text-sm font-semibold text-text-main dark:text-gray-200 mb-2">Confirm
+                            Password</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <span class="material-symbols-outlined text-text-muted">lock_reset</span>
+                            </div>
+                            <input
+                                class="block w-full rounded-xl border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-white/5 pl-10 pr-10 py-3.5 text-text-main dark:text-white placeholder-text-muted dark:placeholder-gray-500 focus:border-primary focus:ring-primary focus:ring-1 transition-all duration-200"
+                                placeholder="••••••••" type="password" />
+                        </div>
+                    </div>
+                </div>
+                <!-- Terms Checkbox -->
+                <div class="flex items-start gap-3 mt-2">
+                    <div class="flex h-6 items-center">
+                        <input
+                            class="h-5 w-5 rounded border-gray-300 text-primary focus:ring-primary dark:border-gray-600 dark:bg-white/10"
+                            id="terms" type="checkbox" />
+                    </div>
+                    <div class="text-sm leading-6">
+                        <label class="font-medium text-text-muted" for="terms">I agree to the <a
+                                class="text-primary hover:underline font-bold" href="#">Terms of Service</a> and <a
+                                class="text-primary hover:underline font-bold" href="#">Privacy Policy</a>.</label>
+                    </div>
+                </div>
+                <!-- Submit Button -->
+                <button
+                    class="mt-4 w-full rounded-xl bg-primary py-4 px-6 text-base font-bold text-white shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:-translate-y-0.5 active:translate-y-0 active:shadow-md transition-all duration-200 flex items-center justify-center gap-2">
+                    Create Account
+                    <span class="material-symbols-outlined text-[20px] font-bold">arrow_forward</span>
+                </button>
+                <!-- Footer Link -->
+                <div class="text-center py-4">
+                    <p class="text-sm text-text-muted">
+                        Already have an account?
+                        <a class="font-bold text-primary hover:underline ml-1" href="#">Login here</a>
+                    </p>
+                </div>
+                <!-- Spacer for bottom safe area -->
+                <div class="h-8"></div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

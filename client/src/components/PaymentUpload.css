@@ -1,0 +1,130 @@
+/* PaymentUpload Component Styles */
+
+.payment-upload {
+    background: var(--bg-card);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.upload-title {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+    color: var(--gray-900);
+}
+
+/* Payment Info */
+.payment-info {
+    background: var(--gray-50);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.payment-info h4 {
+    font-size: 0.875rem;
+    color: var(--gray-600);
+    margin-bottom: var(--spacing-sm);
+}
+
+.payment-info p {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.qris-container {
+    margin-top: var(--spacing-md);
+    text-align: center;
+}
+
+.qris-image {
+    max-width: 200px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+}
+
+/* Dropzone */
+.dropzone {
+    position: relative;
+    border: 2px dashed var(--gray-300);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-2xl);
+    text-align: center;
+    background: var(--gray-50);
+    transition: all var(--transition-base);
+    cursor: pointer;
+}
+
+.dropzone:hover,
+.dropzone.active {
+    border-color: var(--primary);
+    background: rgba(79, 70, 229, 0.05);
+}
+
+.dropzone .file-input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.dropzone-label {
+    cursor: pointer;
+}
+
+.dropzone-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.dropzone-text {
+    font-size: 0.938rem;
+    color: var(--gray-700);
+    margin-bottom: var(--spacing-xs);
+}
+
+.dropzone-hint {
+    font-size: 0.813rem;
+    color: var(--gray-500);
+}
+
+/* Preview */
+.preview-container {
+    text-align: center;
+}
+
+.preview-image {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    margin-bottom: var(--spacing-md);
+}
+
+/* Actions */
+.upload-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+.upload-actions .btn {
+    flex: 1;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .payment-upload {
+        padding: var(--spacing-md);
+    }
+
+    .dropzone {
+        padding: var(--spacing-lg);
+    }
+
+    .upload-actions {
+        flex-direction: column;
+    }
+}

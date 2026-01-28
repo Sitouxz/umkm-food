@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Admin Student Management</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Theme Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec37",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102213",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        /* Custom scrollbar hiding for horizontal scrolling areas */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-[#111812] dark:text-gray-100 overflow-x-hidden antialiased">
+    <div
+        class="relative flex h-full min-h-screen w-full max-w-md mx-auto flex-col bg-white dark:bg-background-dark shadow-xl overflow-hidden border-x border-gray-100 dark:border-gray-800">
+        <!-- TopAppBar -->
+        <header
+            class="sticky top-0 z-20 flex items-center bg-white dark:bg-background-dark p-4 border-b border-gray-100 dark:border-gray-800 justify-between">
+            <div class="flex items-center gap-3">
+                <button
+                    class="flex items-center justify-center w-8 h-8 rounded-full bg-transparent hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                    <span class="material-symbols-outlined text-[#111812] dark:text-white"
+                        style="font-size: 24px;">arrow_back</span>
+                </button>
+                <h2 class="text-[#111812] dark:text-white text-xl font-bold leading-tight tracking-[-0.015em]">Student
+                    Management</h2>
+            </div>
+            <div class="flex items-center justify-end gap-2">
+                <button
+                    class="flex items-center justify-center rounded-full h-10 w-10 bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
+                    title="Add Student">
+                    <span class="material-symbols-outlined" style="font-size: 24px;">add</span>
+                </button>
+            </div>
+        </header>
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col gap-4 pb-20">
+            <!-- Stats -->
+            <div class="flex overflow-x-auto gap-3 px-4 py-2 no-scrollbar snap-x">
+                <div
+                    class="flex min-w-[140px] flex-col gap-1 rounded-xl p-4 bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm snap-start">
+                    <div class="flex items-center gap-2 text-gray-500 dark:text-gray-400">
+                        <span class="material-symbols-outlined" style="font-size: 20px;">groups</span>
+                        <p class="text-xs font-medium uppercase tracking-wider">Total</p>
+                    </div>
+                    <p class="text-[#111812] dark:text-white text-2xl font-bold leading-tight">1,245</p>
+                </div>
+                <div
+                    class="flex min-w-[140px] flex-col gap-1 rounded-xl p-4 bg-primary/5 dark:bg-primary/10 border border-primary/20 shadow-sm snap-start">
+                    <div class="flex items-center gap-2 text-primary">
+                        <span class="material-symbols-outlined" style="font-size: 20px;">check_circle</span>
+                        <p class="text-xs font-medium uppercase tracking-wider">Active</p>
+                    </div>
+                    <p class="text-[#111812] dark:text-white text-2xl font-bold leading-tight">1,210</p>
+                </div>
+                <div
+                    class="flex min-w-[140px] flex-col gap-1 rounded-xl p-4 bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-900/30 shadow-sm snap-start">
+                    <div class="flex items-center gap-2 text-red-600 dark:text-red-400">
+                        <span class="material-symbols-outlined" style="font-size: 20px;">block</span>
+                        <p class="text-xs font-medium uppercase tracking-wider">Banned</p>
+                    </div>
+                    <p class="text-[#111812] dark:text-white text-2xl font-bold leading-tight">35</p>
+                </div>
+            </div>
+            <!-- SearchBar -->
+            <div class="px-4">
+                <div
+                    class="relative flex items-center w-full h-12 rounded-xl focus-within:ring-2 focus-within:ring-primary/50 bg-gray-100 dark:bg-gray-800 overflow-hidden">
+                    <div class="grid place-items-center h-full w-12 text-gray-500 dark:text-gray-400">
+                        <span class="material-symbols-outlined" style="font-size: 24px;">search</span>
+                    </div>
+                    <input
+                        class="peer h-full w-full outline-none text-sm text-[#111812] dark:text-white bg-transparent pr-4 placeholder:text-gray-500 dark:placeholder:text-gray-400"
+                        id="search" placeholder="Search by name or email..." type="text" />
+                </div>
+            </div>
+            <!-- Chips (Filters) -->
+            <div class="flex gap-2 px-4 overflow-x-auto no-scrollbar pb-1">
+                <button
+                    class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-[#111812] dark:bg-white px-4 transition-transform active:scale-95">
+                    <p class="text-white dark:text-[#111812] text-sm font-medium leading-normal">All</p>
+                </button>
+                <button
+                    class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-4 transition-transform active:scale-95">
+                    <p class="text-[#111812] dark:text-gray-200 text-sm font-medium leading-normal">Active</p>
+                </button>
+                <button
+                    class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-4 transition-transform active:scale-95">
+                    <p class="text-[#111812] dark:text-gray-200 text-sm font-medium leading-normal">Banned</p>
+                </button>
+                <button
+                    class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-4 transition-transform active:scale-95">
+                    <p class="text-[#111812] dark:text-gray-200 text-sm font-medium leading-normal">Crystal Dorm</p>
+                </button>
+                <button
+                    class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-4 transition-transform active:scale-95">
+                    <p class="text-[#111812] dark:text-gray-200 text-sm font-medium leading-normal">Edelweiss</p>
+                </button>
+            </div>
+            <!-- List Header -->
+            <div class="px-4 pt-2 pb-0 flex items-center justify-between">
+                <h3 class="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Students
+                    List</h3>
+                <button class="text-primary text-sm font-medium flex items-center gap-1">
+                    <span class="material-symbols-outlined" style="font-size: 16px;">sort</span>
+                    Sort
+                </button>
+            </div>
+            <!-- Student List -->
+            <div class="flex flex-col gap-1">
+                <!-- Active Student 1 -->
+                <div
+                    class="group relative flex flex-col bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 last:border-0 hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+                    <div class="flex items-start gap-3 p-4">
+                        <div class="bg-gray-200 dark:bg-gray-700 bg-center bg-no-repeat bg-cover rounded-full h-12 w-12 shrink-0 overflow-hidden"
+                            data-alt="Portrait of Sarah Waworuntu smiling"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDzGxLrc_H6RpM6mEYZSMYiNQYB80iP7lutYo7N7EX7Hhx1lCWvt18EYopwC6UB6MInK8RrEIEu5QSZHnLW9FjdgIsFArGzIqCNvLUBavYGDQp5f-W-QzC6eh39LqmbZz_3jJiqKzCIDguUqLcoFhf064ac1sTfE6Hqk_cD2a-mxZI1rJRr42x7LXHduyHDhWQdEklxByMF9wdBY_8SXsS8_gFBR70NYt36s3xZXqzdJkM8sa9rT-MAP9fQOcc52xXZPjE1bg150Fq0");'>
+                        </div>
+                        <div class="flex flex-col flex-1 min-w-0 gap-0.5">
+                            <div class="flex justify-between items-start">
+                                <p
+                                    class="text-[#111812] dark:text-white text-base font-semibold leading-tight truncate pr-2">
+                                    Sarah Waworuntu</p>
+                                <span
+                                    class="inline-flex items-center gap-1 rounded-full bg-green-50 dark:bg-green-900/30 px-2 py-0.5 text-xs font-medium text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20">
+                                    Active
+                                </span>
+                            </div>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm font-normal truncate">
+                                s1181001@unklab.ac.id</p>
+                            <div class="flex items-center gap-1 mt-1 text-gray-400 text-xs">
+                                <span class="material-symbols-outlined" style="font-size: 14px;">location_on</span>
+                                Crystal Dorm
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Action Buttons Row -->
+                    <div
+                        class="flex border-t border-gray-50 dark:border-gray-800 divide-x divide-gray-50 dark:divide-gray-800">
+                        <button
+                            class="flex-1 py-2.5 flex items-center justify-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">visibility</span>
+                            View Details
+                        </button>
+                        <button
+                            class="flex-1 py-2.5 flex items-center justify-center gap-2 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">block</span>
+                            Ban User
+                        </button>
+                    </div>
+                </div>
+                <!-- Active Student 2 -->
+                <div
+                    class="group relative flex flex-col bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 last:border-0 hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+                    <div class="flex items-start gap-3 p-4">
+                        <div class="bg-gray-200 dark:bg-gray-700 bg-center bg-no-repeat bg-cover rounded-full h-12 w-12 shrink-0 overflow-hidden"
+                            data-alt="Portrait of Michael Chen"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDc3DWF89STURG9ryJrH2LzZJ7-CjiOwvUKnHQ-9DCfcLmJkZcMG13FIXXqTYuc2hgx2J1RXxum3Lj6A4CnFH0AGvGmwn0HZHkM54QmLFg9a2ARaZ_4zdZQapKcVi13arNjm6czyblWWvLegzxQ1YBnr1AGKKO7USjKQCRq4O4JFop4leniiefYoFJTQrfp5cRSbSTZ4ZKS1lWvwX1Me-p3GoQpoByrZzmhtFJI2GAkP9jeoZSVpI6B44g8e8TYsFpaeq6eRGmVSkYr");'>
+                        </div>
+                        <div class="flex flex-col flex-1 min-w-0 gap-0.5">
+                            <div class="flex justify-between items-start">
+                                <p
+                                    class="text-[#111812] dark:text-white text-base font-semibold leading-tight truncate pr-2">
+                                    Michael Chen</p>
+                                <span
+                                    class="inline-flex items-center gap-1 rounded-full bg-green-50 dark:bg-green-900/30 px-2 py-0.5 text-xs font-medium text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20">
+                                    Active
+                                </span>
+                            </div>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm font-normal truncate">
+                                s1181042@unklab.ac.id</p>
+                            <div class="flex items-center gap-1 mt-1 text-gray-400 text-xs">
+                                <span class="material-symbols-outlined" style="font-size: 14px;">location_on</span>
+                                Edelweiss Dorm
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="flex border-t border-gray-50 dark:border-gray-800 divide-x divide-gray-50 dark:divide-gray-800">
+                        <button
+                            class="flex-1 py-2.5 flex items-center justify-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">visibility</span>
+                            View Details
+                        </button>
+                        <button
+                            class="flex-1 py-2.5 flex items-center justify-center gap-2 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">block</span>
+                            Ban User
+                        </button>
+                    </div>
+                </div>
+                <!-- Banned Student -->
+                <div
+                    class="group relative flex flex-col bg-red-50/30 dark:bg-red-900/5 border-b border-gray-100 dark:border-gray-800 last:border-0 hover:bg-red-50/50 dark:hover:bg-red-900/10 transition-colors">
+                    <div class="flex items-start gap-3 p-4">
+                        <div class="bg-gray-200 dark:bg-gray-700 bg-center bg-no-repeat bg-cover rounded-full h-12 w-12 shrink-0 overflow-hidden grayscale opacity-80"
+                            data-alt="Portrait of Jessica Tan"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBOiDtw-wyINmWBamXGhCCznVduWpHlQsHhKNQcmLoXADZfil4cfK9tS8VXmv2URepbfl9HEXAsYDkFEgusnnouKi-PbAz78E8MRtW8O1iO9PjdNzm1lFbrQHmYOvyk71rRzZXGOhII5IUlhXYWYALGHkWB5G1AzyhDbeQDc6fqsEprzwCM_4eukV89KLWO7anR358X7e41tVRVupNfh6NIEaf-n5mhiUAjxdjOX98xE945lvcUQ4uegVmKMDAy8w3Jnv9cDBcURd9q");'>
+                        </div>
+                        <div class="flex flex-col flex-1 min-w-0 gap-0.5">
+                            <div class="flex justify-between items-start">
+                                <p
+                                    class="text-[#111812] dark:text-white text-base font-semibold leading-tight truncate pr-2 text-gray-600 dark:text-gray-400 line-through">
+                                    Jessica Tan</p>
+                                <span
+                                    class="inline-flex items-center gap-1 rounded-full bg-red-50 dark:bg-red-900/30 px-2 py-0.5 text-xs font-medium text-red-700 dark:text-red-400 ring-1 ring-inset ring-red-600/20">
+                                    Banned
+                                </span>
+                            </div>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm font-normal truncate">
+                                s1181088@unklab.ac.id</p>
+                            <div class="flex items-center gap-1 mt-1 text-gray-400 text-xs">
+                                <span class="material-symbols-outlined" style="font-size: 14px;">location_on</span>
+                                Off-Campus
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="flex border-t border-gray-50 dark:border-gray-800 divide-x divide-gray-50 dark:divide-gray-800">
+                        <button
+                            class="flex-1 py-2.5 flex items-center justify-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">visibility</span>
+                            View Details
+                        </button>
+                        <button
+                            class="flex-1 py-2.5 flex items-center justify-center gap-2 text-sm font-medium text-green-600 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">check_circle</span>
+                            Unban User
+                        </button>
+                    </div>
+                </div>
+                <!-- Active Student 3 -->
+                <div
+                    class="group relative flex flex-col bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 last:border-0 hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+                    <div class="flex items-start gap-3 p-4">
+                        <div class="bg-gray-200 dark:bg-gray-700 bg-center bg-no-repeat bg-cover rounded-full h-12 w-12 shrink-0 overflow-hidden"
+                            data-alt="Portrait of David Kim"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuArMWH-pZW-fs1EdaoGqvWsSm9E4tv4uPXgD6vXAEhn-bYIGKTrjdWKOT86Y_NCkG6GqnjTZ7NTLUXxMmDwHy6bxVJSx6bVJ0BEySkOdTiNL7fszpQmrOe37w4Td0UU4yVGGQ3cN1v0fr0Znxhx7bBMb8jBjkznKyt7xXQGHzu39UKXSjtLyUhk-VdkS8WvNXlEpL3IcTCt6L8cD-b9_Qhf4ygnrhU5nQO1pjRB2W9WrePLF5I1brlnMJJnQhwNET42UV1eE8I1eoi7");'>
+                        </div>
+                        <div class="flex flex-col flex-1 min-w-0 gap-0.5">
+                            <div class="flex justify-between items-start">
+                                <p
+                                    class="text-[#111812] dark:text-white text-base font-semibold leading-tight truncate pr-2">
+                                    David Kim</p>
+                                <span
+                                    class="inline-flex items-center gap-1 rounded-full bg-green-50 dark:bg-green-900/30 px-2 py-0.5 text-xs font-medium text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20">
+                                    Active
+                                </span>
+                            </div>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm font-normal truncate">
+                                s1192005@unklab.ac.id</p>
+                            <div class="flex items-center gap-1 mt-1 text-gray-400 text-xs">
+                                <span class="material-symbols-outlined" style="font-size: 14px;">location_on</span>
+                                Jasmine Dorm
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="flex border-t border-gray-50 dark:border-gray-800 divide-x divide-gray-50 dark:divide-gray-800">
+                        <button
+                            class="flex-1 py-2.5 flex items-center justify-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">visibility</span>
+                            View Details
+                        </button>
+                        <button
+                            class="flex-1 py-2.5 flex items-center justify-center gap-2 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">block</span>
+                            Ban User
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Loading Indicator -->
+            <div class="py-4 flex justify-center text-gray-400">
+                <span class="material-symbols-outlined animate-spin" style="font-size: 24px;">progress_activity</span>
+            </div>
+        </main>
+        <!-- Optional Floating Add Button (if needed for quick access) -->
+        <button
+            class="fixed bottom-6 right-6 h-14 w-14 rounded-full bg-primary text-[#111812] shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-30 lg:hidden">
+            <span class="material-symbols-outlined" style="font-size: 28px;">add</span>
+        </button>
+    </div>
+</body>
+
+</html>

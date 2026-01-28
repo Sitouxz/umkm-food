@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Admin UMKM Approval Dashboard</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Theme Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec37",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102213",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#162e1b",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Custom scrollbar hiding for clean mobile look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display antialiased text-zinc-900 dark:text-zinc-100 min-h-screen relative overflow-hidden">
+    <!-- Main Content Wrapper -->
+    <div
+        class="relative flex flex-col h-full max-w-md mx-auto bg-background-light dark:bg-background-dark min-h-screen shadow-2xl overflow-y-auto pb-20">
+        <!-- Header -->
+        <header
+            class="sticky top-0 z-30 bg-surface-light dark:bg-surface-dark px-4 py-4 flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800">
+            <div>
+                <h1 class="text-xl font-bold tracking-tight text-zinc-900 dark:text-white">Pending Approvals</h1>
+                <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Admin Dashboard</p>
+            </div>
+            <button
+                class="flex items-center justify-center w-10 h-10 rounded-full bg-background-light dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors">
+                <span class="material-symbols-outlined">filter_list</span>
+            </button>
+        </header>
+        <!-- Stats Overview -->
+        <section class="px-4 py-6">
+            <div class="grid grid-cols-2 gap-4">
+                <div
+                    class="bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-zinc-100 dark:border-zinc-800 flex flex-col gap-2">
+                    <div class="flex items-center gap-2">
+                        <span
+                            class="p-1.5 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400">
+                            <span class="material-symbols-outlined text-sm">pending</span>
+                        </span>
+                        <span class="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">Total
+                            Pending</span>
+                    </div>
+                    <p class="text-3xl font-bold text-zinc-900 dark:text-white">12</p>
+                </div>
+                <div
+                    class="bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-zinc-100 dark:border-zinc-800 flex flex-col gap-2 relative overflow-hidden">
+                    <div class="absolute right-0 top-0 w-16 h-16 bg-primary/10 rounded-bl-full -mr-4 -mt-4"></div>
+                    <div class="flex items-center gap-2">
+                        <span class="p-1.5 rounded-full bg-primary/20 text-green-700 dark:text-green-400">
+                            <span class="material-symbols-outlined text-sm">today</span>
+                        </span>
+                        <span class="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">New
+                            Today</span>
+                    </div>
+                    <p class="text-3xl font-bold text-zinc-900 dark:text-white">4</p>
+                </div>
+            </div>
+        </section>
+        <!-- List Section -->
+        <section class="flex-1 px-4">
+            <h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-4 px-1">New Applications</h3>
+            <div class="flex flex-col gap-3 pb-8">
+                <!-- List Item 1 (Active/Selected visual cue) -->
+                <div
+                    class="group bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-primary/50 dark:border-primary/30 flex items-center justify-between relative overflow-hidden">
+                    <div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+                    <div class="flex gap-4 items-center">
+                        <div
+                            class="w-12 h-12 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-zinc-500 font-bold text-lg border border-zinc-200 dark:border-zinc-700">
+                            BS
+                        </div>
+                        <div class="flex flex-col">
+                            <h4 class="font-bold text-zinc-900 dark:text-white text-base leading-tight">Budi Santoso
+                            </h4>
+                            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-tight mt-1">Bakso Klabat Enak</p>
+                            <div class="flex items-center gap-1 mt-1.5">
+                                <span class="material-symbols-outlined text-[10px] text-primary">calendar_month</span>
+                                <span class="text-xs text-primary font-medium">Oct 24, 2023</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button
+                        class="bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors">
+                        View
+                    </button>
+                </div>
+                <!-- List Item 2 -->
+                <div
+                    class="bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
+                    <div class="flex gap-4 items-center">
+                        <div
+                            class="w-12 h-12 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-zinc-500 font-bold text-lg border border-zinc-200 dark:border-zinc-700">
+                            SA
+                        </div>
+                        <div class="flex flex-col">
+                            <h4 class="font-bold text-zinc-900 dark:text-white text-base leading-tight">Siti Aminah</h4>
+                            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-tight mt-1">Ayam Geprek Kampus
+                            </p>
+                            <div class="flex items-center gap-1 mt-1.5">
+                                <span class="material-symbols-outlined text-[10px] text-zinc-400">calendar_month</span>
+                                <span class="text-xs text-zinc-500 font-medium">Oct 24, 2023</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button
+                        class="bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors">
+                        View
+                    </button>
+                </div>
+                <!-- List Item 3 -->
+                <div
+                    class="bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
+                    <div class="flex gap-4 items-center">
+                        <div
+                            class="w-12 h-12 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-zinc-500 font-bold text-lg border border-zinc-200 dark:border-zinc-700">
+                            DP
+                        </div>
+                        <div class="flex flex-col">
+                            <h4 class="font-bold text-zinc-900 dark:text-white text-base leading-tight">Dewi Putri</h4>
+                            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-tight mt-1">Nasi Goreng Merah</p>
+                            <div class="flex items-center gap-1 mt-1.5">
+                                <span class="material-symbols-outlined text-[10px] text-zinc-400">calendar_month</span>
+                                <span class="text-xs text-zinc-500 font-medium">Oct 23, 2023</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button
+                        class="bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors">
+                        View
+                    </button>
+                </div>
+                <!-- List Item 4 -->
+                <div
+                    class="bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-zinc-100 dark:border-zinc-800 flex items-center justify-between opacity-70">
+                    <div class="flex gap-4 items-center">
+                        <div
+                            class="w-12 h-12 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-zinc-500 font-bold text-lg border border-zinc-200 dark:border-zinc-700">
+                            RJ
+                        </div>
+                        <div class="flex flex-col">
+                            <h4 class="font-bold text-zinc-900 dark:text-white text-base leading-tight">Riko Jaya</h4>
+                            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-tight mt-1">Es Brenebon Manado
+                            </p>
+                            <div class="flex items-center gap-1 mt-1.5">
+                                <span class="material-symbols-outlined text-[10px] text-zinc-400">calendar_month</span>
+                                <span class="text-xs text-zinc-500 font-medium">Oct 22, 2023</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button
+                        class="bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors">
+                        View
+                    </button>
+                </div>
+            </div>
+        </section>
+        <!-- Verification Modal Overlay (Active State) -->
+        <div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center">
+            <!-- Backdrop -->
+            <div class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+            <!-- Modal Content -->
+            <div
+                class="relative w-full max-w-sm mx-auto bg-surface-light dark:bg-surface-dark rounded-t-2xl sm:rounded-2xl shadow-2xl transform transition-all flex flex-col max-h-[90vh]">
+                <!-- Drag Handle (Mobile visual cue) -->
+                <div class="w-full flex justify-center pt-3 pb-1 sm:hidden">
+                    <div class="w-12 h-1.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></div>
+                </div>
+                <!-- Modal Header -->
+                <div class="px-6 py-4 border-b border-zinc-100 dark:border-zinc-800 flex justify-between items-center">
+                    <h2 class="text-lg font-bold text-zinc-900 dark:text-white">Verify Vendor</h2>
+                    <button class="text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                </div>
+                <!-- Modal Body (Scrollable) -->
+                <div class="p-6 overflow-y-auto no-scrollbar">
+                    <!-- Applicant Summary -->
+                    <div class="flex items-center gap-4 mb-6">
+                        <div
+                            class="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center text-primary-dark font-bold text-2xl border-2 border-primary">
+                            BS
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-xl text-zinc-900 dark:text-white">Budi Santoso</h3>
+                            <div class="flex items-center gap-1 text-zinc-500 dark:text-zinc-400 mt-1">
+                                <span class="material-symbols-outlined text-sm">storefront</span>
+                                <span class="text-sm font-medium">Bakso Klabat Enak</span>
+                            </div>
+                            <div class="flex items-center gap-1 text-zinc-500 dark:text-zinc-400">
+                                <span class="material-symbols-outlined text-sm">badge</span>
+                                <span class="text-sm font-medium">NIM: 10502933</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- KTP Image Viewer -->
+                    <div class="mb-2">
+                        <label class="block text-sm font-semibold text-zinc-900 dark:text-zinc-200 mb-3">Identity
+                            Document (KTP)</label>
+                        <div
+                            class="relative w-full aspect-[1.58/1] rounded-xl overflow-hidden border-2 border-dashed border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900 group cursor-zoom-in">
+                            <!-- Simulated ID Card Image -->
+                            <div class="absolute inset-0 bg-gradient-to-br from-blue-100 to-blue-50 dark:from-slate-800 dark:to-slate-900 p-4 flex flex-col justify-between"
+                                data-alt="Uploaded Indonesian KTP card showing photo and details of Budi Santoso">
+                                <!-- Decorative header of ID card -->
+                                <div class="w-full h-4 bg-blue-300/30 dark:bg-white/10 rounded-full mb-2"></div>
+                                <div class="flex gap-3 h-full">
+                                    <!-- Photo placeholder -->
+                                    <div
+                                        class="w-1/3 h-full bg-zinc-300 dark:bg-zinc-700 rounded-lg flex items-center justify-center">
+                                        <span
+                                            class="material-symbols-outlined text-zinc-400 dark:text-zinc-500">person</span>
+                                    </div>
+                                    <!-- Lines placeholder -->
+                                    <div class="flex-1 flex flex-col gap-2">
+                                        <div class="w-3/4 h-2 bg-zinc-300 dark:bg-zinc-700 rounded-full"></div>
+                                        <div class="w-1/2 h-2 bg-zinc-300 dark:bg-zinc-700 rounded-full"></div>
+                                        <div class="w-2/3 h-2 bg-zinc-300 dark:bg-zinc-700 rounded-full"></div>
+                                        <div class="w-full h-2 bg-zinc-300 dark:bg-zinc-700 rounded-full"></div>
+                                        <div class="w-1/2 h-2 bg-zinc-300 dark:bg-zinc-700 rounded-full mt-auto"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Zoom Overlay Hint -->
+                            <div
+                                class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all flex items-center justify-center opacity-0 group-hover:opacity-100">
+                                <span
+                                    class="bg-black/60 text-white px-3 py-1 rounded-full text-xs font-medium backdrop-blur-md">Tap
+                                    to Expand</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-zinc-400 mt-2 text-center">Verify the name matches the applicant details
+                            above.</p>
+                    </div>
+                </div>
+                <!-- Action Footer -->
+                <div
+                    class="p-4 border-t border-zinc-100 dark:border-zinc-800 bg-surface-light dark:bg-surface-dark rounded-b-2xl">
+                    <div class="flex gap-3">
+                        <button
+                            class="flex-1 px-4 py-3.5 rounded-xl border border-red-200 dark:border-red-900/50 text-red-600 dark:text-red-400 font-bold text-sm hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined text-lg">close</span>
+                            Reject
+                        </button>
+                        <button
+                            class="flex-[2] px-4 py-3.5 rounded-xl bg-primary hover:bg-green-400 text-zinc-900 font-bold text-sm shadow-lg shadow-green-500/20 transition-all flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined text-lg">check</span>
+                            Approve Vendor
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

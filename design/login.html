@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>UNKLAB Food Login</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec37",
+                        "primary-dark": "#0fb82b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102213",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1a3320",
+                        "text-main-light": "#111812",
+                        "text-main-dark": "#f0fdf4",
+                        "text-sub-light": "#618968",
+                        "text-sub-dark": "#a3c2a8",
+                        "border-light": "#dbe6dd",
+                        "border-dark": "#2a4a30",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display antialiased transition-colors duration-200">
+    <div class="relative flex min-h-screen w-full flex-col justify-center overflow-x-hidden p-6 sm:p-8">
+        <!-- Main Content Container -->
+        <div class="mx-auto w-full max-w-[400px] flex flex-col gap-6">
+            <!-- Header / Logo Section -->
+            <div class="flex flex-col items-center gap-5 pt-8 pb-4">
+                <div class="bg-center bg-no-repeat bg-cover rounded-2xl h-28 w-28 shadow-sm ring-1 ring-black/5 dark:ring-white/10"
+                    data-alt="UNKLAB Food App Logo showing a stylized fork and leaf in green"
+                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCelCmnFIlJ1mR_bWt_esrRkJT_jruyuvuwshMOs3Bhd_n7wF4PKvHwyuzJVSX6hi_LwZx37hkgpERdvKvNP-nZUiY37mC63JTu-gT0KfUKDENTXnOlmcN0ljOH3PLNFnBr-4lVQzct-hcaXQ8xbqJJ2OnNL0xYEubx3fKN1OLJwuPoJ4D0C3WlGOcqoqR2Kn7f_JYvwZBAcNNQo_p1iqZOhEGFzrb6DopJYy2iId7AHB4FEhzdE7gHqvlYt7Pfm61rpF9n_2yoGRBQ");'>
+                </div>
+                <div class="flex flex-col items-center justify-center space-y-1">
+                    <h1
+                        class="text-text-main-light dark:text-text-main-dark text-3xl font-extrabold tracking-tight text-center">
+                        UNKLAB Food</h1>
+                    <p class="text-text-sub-light dark:text-text-sub-dark text-base font-medium text-center">University
+                        Food Delivery Service</p>
+                </div>
+            </div>
+            <!-- Login Form -->
+            <form class="flex flex-col gap-5 w-full" onsubmit="event.preventDefault()">
+                <!-- Email Input -->
+                <div class="flex flex-col gap-2">
+                    <label
+                        class="text-text-main-light dark:text-text-main-dark text-sm font-semibold leading-normal ml-1">Email</label>
+                    <div class="relative">
+                        <input
+                            class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-main-light dark:text-text-main-dark placeholder:text-text-sub-light dark:placeholder:text-text-sub-dark focus:outline-0 focus:ring-2 focus:ring-primary/50 focus:border-primary border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark h-14 px-[15px] text-base font-normal leading-normal transition-all shadow-sm"
+                            placeholder="s123456@student.unklab.ac.id" type="email" value="" />
+                    </div>
+                </div>
+                <!-- Password Input -->
+                <div class="flex flex-col gap-2">
+                    <label
+                        class="text-text-main-light dark:text-text-main-dark text-sm font-semibold leading-normal ml-1">Password</label>
+                    <div class="relative flex w-full items-center rounded-lg shadow-sm">
+                        <input
+                            class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg rounded-r-none text-text-main-light dark:text-text-main-dark placeholder:text-text-sub-light dark:placeholder:text-text-sub-dark focus:outline-0 focus:ring-2 focus:ring-primary/50 focus:border-primary border border-border-light dark:border-border-dark border-r-0 bg-surface-light dark:bg-surface-dark h-14 px-[15px] text-base font-normal leading-normal z-10 transition-all"
+                            placeholder="Enter your password" type="password" value="" />
+                        <button
+                            class="flex h-14 w-14 items-center justify-center rounded-r-lg border border-l-0 border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark text-text-sub-light dark:text-text-sub-dark hover:text-primary transition-colors focus:ring-2 focus:ring-primary/50 focus:outline-none"
+                            type="button">
+                            <span class="material-symbols-outlined select-none"
+                                style="font-size: 24px;">visibility</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Forgot Password & Button -->
+                <div class="flex flex-col gap-6 mt-1">
+                    <div class="flex justify-end">
+                        <a class="text-text-sub-light dark:text-text-sub-dark hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors underline decoration-transparent hover:decoration-current"
+                            href="#">
+                            Lupa Password?
+                        </a>
+                    </div>
+                    <button
+                        class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-14 px-5 bg-primary hover:bg-primary-dark text-[#111812] text-lg font-bold leading-normal tracking-wide shadow-md shadow-primary/20 transition-all active:scale-[0.98]">
+                        Masuk
+                    </button>
+                </div>
+            </form>
+            <!-- Registration Options -->
+            <div class="flex flex-col gap-4 mt-4">
+                <div class="relative flex py-2 items-center">
+                    <div class="flex-grow border-t border-border-light dark:border-border-dark"></div>
+                    <span
+                        class="flex-shrink mx-4 text-text-sub-light dark:text-text-sub-dark text-xs uppercase tracking-wider font-semibold">Belum
+                        punya akun?</span>
+                    <div class="flex-grow border-t border-border-light dark:border-border-dark"></div>
+                </div>
+                <div class="grid grid-cols-1 gap-3">
+                    <button
+                        class="flex w-full cursor-pointer items-center justify-center rounded-lg h-12 px-5 border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark hover:bg-slate-50 dark:hover:bg-white/5 text-text-main-light dark:text-text-main-dark text-sm font-bold leading-normal transition-all group">
+                        <span
+                            class="mr-2 text-text-sub-light dark:text-text-sub-dark group-hover:text-primary transition-colors material-symbols-outlined text-[20px]">school</span>
+                        Daftar sebagai Mahasiswa
+                    </button>
+                    <button
+                        class="flex w-full cursor-pointer items-center justify-center rounded-lg h-12 px-5 border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark hover:bg-slate-50 dark:hover:bg-white/5 text-text-main-light dark:text-text-main-dark text-sm font-bold leading-normal transition-all group">
+                        <span
+                            class="mr-2 text-text-sub-light dark:text-text-sub-dark group-hover:text-primary transition-colors material-symbols-outlined text-[20px]">storefront</span>
+                        Daftar sebagai UMKM
+                    </button>
+                </div>
+            </div>
+            <!-- Footer Spacing -->
+            <div class="h-5"></div>
+        </div>
+    </div>
+</body>
+
+</html>

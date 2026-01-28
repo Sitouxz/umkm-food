@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Admin UMKM Management List</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec37",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102213",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Custom scrollbar for horizontal scrolling chips */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-[#111812] dark:text-gray-100 font-display min-h-screen flex flex-col overflow-x-hidden">
+    <!-- Top App Bar -->
+    <header
+        class="sticky top-0 z-20 flex items-center bg-background-light dark:bg-background-dark/95 backdrop-blur-md px-4 py-4 justify-between border-b border-gray-200 dark:border-gray-800">
+        <div
+            class="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer text-[#111812] dark:text-white">
+            <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+        </div>
+        <h2
+            class="text-[#111812] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">
+            UMKM Management</h2>
+        <div class="flex w-10 items-center justify-end">
+            <button
+                class="flex size-10 cursor-pointer items-center justify-center rounded-full bg-primary text-[#102213] hover:bg-primary/90 transition-colors shadow-sm">
+                <span class="material-symbols-outlined text-[24px]">add</span>
+            </button>
+        </div>
+    </header>
+    <!-- Search Bar -->
+    <section class="px-4 py-3 bg-background-light dark:bg-background-dark">
+        <div class="flex gap-2">
+            <label class="flex flex-col h-12 w-full flex-1">
+                <div class="flex w-full flex-1 items-stretch rounded-xl h-full shadow-sm">
+                    <div
+                        class="text-[#618968] dark:text-gray-400 flex bg-white dark:bg-[#1e2e21] items-center justify-center pl-4 rounded-l-xl border-r-0">
+                        <span class="material-symbols-outlined text-[24px]">search</span>
+                    </div>
+                    <input
+                        class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl rounded-l-none text-[#111812] dark:text-white focus:outline-0 focus:ring-0 border-none bg-white dark:bg-[#1e2e21] focus:border-none h-full placeholder:text-[#618968] dark:placeholder:text-gray-500 px-4 pl-2 text-base font-normal leading-normal"
+                        placeholder="Search vendor or owner..." value="" />
+                </div>
+            </label>
+            <button
+                class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-white dark:bg-[#1e2e21] text-[#111812] dark:text-white shadow-sm border border-transparent hover:border-gray-200 dark:hover:border-gray-700">
+                <span class="material-symbols-outlined text-[24px]">filter_list</span>
+            </button>
+        </div>
+    </section>
+    <!-- Status Chips -->
+    <section class="flex gap-3 px-4 py-2 overflow-x-auto no-scrollbar pb-4 bg-background-light dark:bg-background-dark">
+        <button
+            class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-[#111812] dark:bg-primary px-5 shadow-sm transition-transform active:scale-95">
+            <p class="text-white dark:text-[#102213] text-sm font-semibold leading-normal">All Status</p>
+        </button>
+        <button
+            class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-[#1e2e21] border border-gray-100 dark:border-gray-800 px-5 shadow-sm transition-transform active:scale-95">
+            <p class="text-[#111812] dark:text-gray-300 text-sm font-medium leading-normal">Active</p>
+        </button>
+        <button
+            class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-[#1e2e21] border border-gray-100 dark:border-gray-800 px-5 shadow-sm transition-transform active:scale-95">
+            <p class="text-[#111812] dark:text-gray-300 text-sm font-medium leading-normal">Pending</p>
+        </button>
+        <button
+            class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-[#1e2e21] border border-gray-100 dark:border-gray-800 px-5 shadow-sm transition-transform active:scale-95">
+            <p class="text-[#111812] dark:text-gray-300 text-sm font-medium leading-normal">Suspended</p>
+        </button>
+    </section>
+    <!-- Vendor List -->
+    <main class="flex-1 flex flex-col gap-4 px-4 pb-24">
+        <!-- List Header -->
+        <div class="flex justify-between items-end pt-2 px-1">
+            <p class="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Vendors List</p>
+            <p class="text-xs text-gray-400 dark:text-gray-500">Showing 5 of 42</p>
+        </div>
+        <!-- Item 1: Active -->
+        <div
+            class="group relative flex flex-col bg-white dark:bg-[#1e2e21] rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden transition-all hover:shadow-md">
+            <div class="flex gap-4 p-4">
+                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-[72px] shrink-0 border border-gray-100 dark:border-gray-700"
+                    data-alt="Food vendor storefront with green branding"
+                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuATqM_AUStFrQx-uSfSvVzq0LMhQ3VX6N54TQlUn5rsMvhAPvo5bAHTFUkvrggZ_K6fBaXDBk9Mq2QBFi1uiOqOTecvgf1aaO2UPmvAZxhGEziCvWPm0P771MkgAPC5p3maRgESNtIBjBBoe7Urc8gJ66Qm0ch8QUcfvsQW6HvPUyMNrGyD6SUuYObBtMG5agJY3MsNuuZIQ8kP8sNj-YxCy-ENiJG4Ejn-WnQZ7zRvMeoKCTr7HUe1Bj69hFiNtBEPPBZl4vZDSyvy");'>
+                </div>
+                <div class="flex flex-1 flex-col justify-between py-0.5">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-[#111812] dark:text-white text-base font-bold leading-tight line-clamp-1">
+                                Ayam Geprek Klabat</h3>
+                            <p
+                                class="text-gray-500 dark:text-gray-400 text-sm font-normal mt-1 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[16px]">person</span>
+                                Budi Santoso
+                            </p>
+                        </div>
+                        <button
+                            class="text-gray-400 hover:text-[#111812] dark:hover:text-white transition-colors p-1 -mr-2 -mt-2 rounded-full">
+                            <span class="material-symbols-outlined text-[24px]">more_vert</span>
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-2 mt-2">
+                        <span
+                            class="inline-flex items-center gap-1.5 rounded-full bg-green-100 dark:bg-green-900/30 px-2.5 py-0.5 text-xs font-medium text-green-700 dark:text-green-400">
+                            <span class="size-1.5 rounded-full bg-green-600 dark:bg-green-400"></span>
+                            Active
+                        </span>
+                        <span class="text-xs text-gray-400 dark:text-gray-500">• ID: #UMKM-001</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Quick Actions Footer -->
+            <div
+                class="flex border-t border-gray-100 dark:border-gray-700 divide-x divide-gray-100 dark:divide-gray-700">
+                <button
+                    class="flex-1 py-2.5 text-xs font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5 flex items-center justify-center gap-1">
+                    <span class="material-symbols-outlined text-[18px]">visibility</span> Details
+                </button>
+                <button
+                    class="flex-1 py-2.5 text-xs font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5 flex items-center justify-center gap-1">
+                    <span class="material-symbols-outlined text-[18px]">edit</span> Edit
+                </button>
+            </div>
+        </div>
+        <!-- Item 2: Pending -->
+        <div
+            class="group relative flex flex-col bg-white dark:bg-[#1e2e21] rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden transition-all hover:shadow-md">
+            <div class="flex gap-4 p-4">
+                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-[72px] shrink-0 border border-gray-100 dark:border-gray-700"
+                    data-alt="Traditional Indonesian food stall facade"
+                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB4Z7AZovqhJ5geggvqIZ7W0k0y6V6g7oMkfXkp3YbhJDFPvjck2dJ4DZP4ZpE1ag9rE5Jk1Ivocri4h7Sz_ulC5A2YtacoHg9OTBE9rKNu7iYcHh_uPPCKAWYo5GzrflhznOPA7rlLVpLRI2gLoX3YvkCytZaq0gtrC5ZrauyHImYo4jft0eO3ASwILSJeW7Irij7BPRR5IN8Jhlqya0Eikda3AWN8fOwTreFdNlZtwVgBAuSXD2O5FKKqKHI7IHtEuBa74EHW8twM");'>
+                </div>
+                <div class="flex flex-1 flex-col justify-between py-0.5">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-[#111812] dark:text-white text-base font-bold leading-tight line-clamp-1">
+                                Warung Bakso Pak Jo</h3>
+                            <p
+                                class="text-gray-500 dark:text-gray-400 text-sm font-normal mt-1 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[16px]">person</span>
+                                Joko Widodo
+                            </p>
+                        </div>
+                        <button
+                            class="text-gray-400 hover:text-[#111812] dark:hover:text-white transition-colors p-1 -mr-2 -mt-2 rounded-full">
+                            <span class="material-symbols-outlined text-[24px]">more_vert</span>
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-2 mt-2">
+                        <span
+                            class="inline-flex items-center gap-1.5 rounded-full bg-amber-100 dark:bg-amber-900/30 px-2.5 py-0.5 text-xs font-medium text-amber-700 dark:text-amber-400">
+                            <span class="size-1.5 rounded-full bg-amber-600 dark:bg-amber-400 animate-pulse"></span>
+                            Pending Approval
+                        </span>
+                        <span class="text-xs text-gray-400 dark:text-gray-500">• ID: #UMKM-023</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Quick Actions Footer -->
+            <div
+                class="flex border-t border-gray-100 dark:border-gray-700 divide-x divide-gray-100 dark:divide-gray-700">
+                <button
+                    class="flex-1 py-2.5 text-xs font-medium text-primary dark:text-primary hover:bg-gray-50 dark:hover:bg-white/5 flex items-center justify-center gap-1">
+                    <span class="material-symbols-outlined text-[18px]">check_circle</span> Approve
+                </button>
+                <button
+                    class="flex-1 py-2.5 text-xs font-medium text-red-600 dark:text-red-400 hover:bg-gray-50 dark:hover:bg-white/5 flex items-center justify-center gap-1">
+                    <span class="material-symbols-outlined text-[18px]">cancel</span> Reject
+                </button>
+            </div>
+        </div>
+        <!-- Item 3: Active -->
+        <div
+            class="group relative flex flex-col bg-white dark:bg-[#1e2e21] rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden transition-all hover:shadow-md">
+            <div class="flex gap-4 p-4">
+                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-[72px] shrink-0 border border-gray-100 dark:border-gray-700"
+                    data-alt="Modern cafe interior with coffee"
+                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCVa6MEoeuMH17lo-IBzEwp4wxu4y1QqKwLG1LOABfc06ckOQfLJE235fU2sJ-tfmLtXVtIhTBtiReuad823RKz3q6xCazZGVhsDAeuAFtSX5jekRrnevqBX5a-nBLEM8YNp_hMHZWVbGVoSpnbW0mzDUXXJbFvoYbx-nGDbrAHHyrX8iTCXbmYwpQPY5Mx7k4whCOy3x6Zx33Z8bJKGnjtzeoJ2-Xn3J1qupRTTawPdSrP89k6qKhW3ek70nOqTB7yOs6tsjKoDpsp");'>
+                </div>
+                <div class="flex flex-1 flex-col justify-between py-0.5">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-[#111812] dark:text-white text-base font-bold leading-tight line-clamp-1">
+                                Klabat Coffee Corner</h3>
+                            <p
+                                class="text-gray-500 dark:text-gray-400 text-sm font-normal mt-1 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[16px]">person</span>
+                                Sarah Melati
+                            </p>
+                        </div>
+                        <button
+                            class="text-gray-400 hover:text-[#111812] dark:hover:text-white transition-colors p-1 -mr-2 -mt-2 rounded-full">
+                            <span class="material-symbols-outlined text-[24px]">more_vert</span>
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-2 mt-2">
+                        <span
+                            class="inline-flex items-center gap-1.5 rounded-full bg-green-100 dark:bg-green-900/30 px-2.5 py-0.5 text-xs font-medium text-green-700 dark:text-green-400">
+                            <span class="size-1.5 rounded-full bg-green-600 dark:bg-green-400"></span>
+                            Active
+                        </span>
+                        <span class="text-xs text-gray-400 dark:text-gray-500">• ID: #UMKM-008</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Quick Actions Footer -->
+            <div
+                class="flex border-t border-gray-100 dark:border-gray-700 divide-x divide-gray-100 dark:divide-gray-700">
+                <button
+                    class="flex-1 py-2.5 text-xs font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5 flex items-center justify-center gap-1">
+                    <span class="material-symbols-outlined text-[18px]">visibility</span> Details
+                </button>
+                <button
+                    class="flex-1 py-2.5 text-xs font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5 flex items-center justify-center gap-1">
+                    <span class="material-symbols-outlined text-[18px]">edit</span> Edit
+                </button>
+            </div>
+        </div>
+        <!-- Item 4: Suspended -->
+        <div
+            class="group relative flex flex-col bg-white dark:bg-[#1e2e21] rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden transition-all hover:shadow-md opacity-90">
+            <div class="flex gap-4 p-4">
+                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-[72px] shrink-0 grayscale border border-gray-100 dark:border-gray-700"
+                    data-alt="Small snack kiosk"
+                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCk56CkrbFnTh2kGQdtQDvLUDKo6o1MEVYVbJe1LbGc9a1y2QeR_c0pF8U7ndqeCYyeUpHVixm9x8X5jE9xrucA0Pcl-cRbXb-ZCpn2-Pichc1OYp_J1zoUKjuwiJHV9SgaQ_S6wXc8fk6SU6PBfGlQtRBFCJW-TvVUDMOi-7HMxWY4RDg8gN_OsE72UW2hxsQYjh6Ju52YsqXGZigdJOB2S90nkfCFlR0uL6JEAz2GeWzuLx8vOQjZFd_Xa-EFq-vHKqCZmRTUYtDf");'>
+                </div>
+                <div class="flex flex-1 flex-col justify-between py-0.5">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-[#111812] dark:text-white text-base font-bold leading-tight line-clamp-1">
+                                Martabak Manis UNKLAB</h3>
+                            <p
+                                class="text-gray-500 dark:text-gray-400 text-sm font-normal mt-1 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[16px]">person</span>
+                                Rina Wati
+                            </p>
+                        </div>
+                        <button
+                            class="text-gray-400 hover:text-[#111812] dark:hover:text-white transition-colors p-1 -mr-2 -mt-2 rounded-full">
+                            <span class="material-symbols-outlined text-[24px]">more_vert</span>
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-2 mt-2">
+                        <span
+                            class="inline-flex items-center gap-1.5 rounded-full bg-red-100 dark:bg-red-900/30 px-2.5 py-0.5 text-xs font-medium text-red-700 dark:text-red-400">
+                            <span class="size-1.5 rounded-full bg-red-600 dark:bg-red-400"></span>
+                            Suspended
+                        </span>
+                        <span class="text-xs text-gray-400 dark:text-gray-500">• ID: #UMKM-015</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Quick Actions Footer -->
+            <div
+                class="flex border-t border-gray-100 dark:border-gray-700 divide-x divide-gray-100 dark:divide-gray-700">
+                <button
+                    class="flex-1 py-2.5 text-xs font-medium text-primary dark:text-primary hover:bg-gray-50 dark:hover:bg-white/5 flex items-center justify-center gap-1">
+                    <span class="material-symbols-outlined text-[18px]">restore</span> Reactivate
+                </button>
+                <button
+                    class="flex-1 py-2.5 text-xs font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5 flex items-center justify-center gap-1">
+                    <span class="material-symbols-outlined text-[18px]">history</span> Logs
+                </button>
+            </div>
+        </div>
+    </main>
+    <!-- Bottom Navigation -->
+    <nav
+        class="fixed bottom-0 left-0 right-0 z-30 bg-white dark:bg-[#1e2e21] border-t border-gray-200 dark:border-gray-800 pb-safe">
+        <div class="flex justify-around items-center h-16 pb-2 pt-2">
+            <button
+                class="flex flex-col items-center justify-center w-full h-full text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary group">
+                <span
+                    class="material-symbols-outlined text-[24px] mb-1 group-hover:scale-110 transition-transform">dashboard</span>
+                <span class="text-[10px] font-medium">Dashboard</span>
+            </button>
+            <button
+                class="flex flex-col items-center justify-center w-full h-full text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary group">
+                <span
+                    class="material-symbols-outlined text-[24px] mb-1 group-hover:scale-110 transition-transform">group</span>
+                <span class="text-[10px] font-medium">Users</span>
+            </button>
+            <button
+                class="flex flex-col items-center justify-center w-full h-full text-primary dark:text-primary group relative">
+                <span class="absolute top-0 w-8 h-1 bg-primary rounded-b-full"></span>
+                <span
+                    class="material-symbols-outlined text-[24px] mb-1 group-hover:scale-110 transition-transform filled">storefront</span>
+                <span class="text-[10px] font-bold">UMKM</span>
+            </button>
+            <button
+                class="flex flex-col items-center justify-center w-full h-full text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary group">
+                <span
+                    class="material-symbols-outlined text-[24px] mb-1 group-hover:scale-110 transition-transform">settings</span>
+                <span class="text-[10px] font-medium">Settings</span>
+            </button>
+        </div>
+    </nav>
+    <!-- Safe area spacing for mobile -->
+    <div class="h-6 w-full"></div>
+</body>
+
+</html>
